@@ -3,869 +3,1802 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Atmosphere of Human Systems — Donald Innes Davies in Dialogue</title>
+<title>All Coherence Gone — On Salons, Cabarets & the Situationist Inferno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&family=IM+Fell+English:ital@0;1&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Noto+Serif+SC:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 
-  /* ── Reset & base ─────────────────────────────────────────────── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+/* ═══════════════════════════════════════
+   ROOT & RESET
+═══════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* ── Palette ──────────────────────────────────────────────────── */
-  :root {
-    --ivory:      #FBF8F3;
-    --ivory2:     #F3EDE3;
-    --ink:        #1C1410;
-    --plum:       #3D1F3D;
-    --plum-mid:   #6B3F6B;
-    --copper:     #8B5E3C;
-    --faint:      #A89880;
-    --rule:       #C9B8A8;
-    --quote-bar:  #8B5E3C;
-  }
+:root {
+  --ink:       #faeacc;
+  --ink-dim:   #c8a870;
+  --ink-ghost: #7a5830;
+  --ink-deep:  #3a2010;
+  --gold:      #f0c850;
+  --gold-hot:  #ffd870;
+  --gold-dim:  #a07830;
+  --amber:     #d09040;
+  --paper:     #060408;
+  --paper-2:   #0b0810;
+  --paper-3:   #0f0b14;
+  --paper-4:   #140e18;
+  --border:    #251508;
+  --border-2:  #3a2010;
+  --accent:    #8a5020;
+  --accent-2:  #6a3818;
+}
 
-  /* ── Page ─────────────────────────────────────────────────────── */
-  html { background: var(--ivory); }
+html {
+  scroll-behavior: smooth;
+  font-size: 18px;
+}
 
-  body {
-    background: var(--ivory);
-    color: var(--ink);
-    font-family: Georgia, 'Times New Roman', serif;
-    font-size: 18px;
-    line-height: 1.85;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 32px 120px;
-  }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'IM Fell English', serif;
+  overflow-x: hidden;
+  cursor: default;
+  -webkit-font-smoothing: antialiased;
+}
 
-  /* ── Navigation progress bar ──────────────────────────────────── */
-  #progress {
-    position: fixed;
-    top: 0; left: 0;
-    height: 3px;
-    width: 0%;
-    background: var(--copper);
-    z-index: 100;
-    transition: width 0.1s;
-  }
+/* ═══════════════════════════════════════
+   COSMOS LAYER — stars, embers, smoke
+═══════════════════════════════════════ */
+#cosmos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
 
-  /* ── Title page ───────────────────────────────────────────────── */
-  .title-page {
-    text-align: center;
-    padding: 100px 0 80px;
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 72px;
-  }
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle var(--d, 4s) var(--delay, 0s) infinite alternate ease-in-out;
+}
 
-  .title-page h1 {
-    font-size: 3em;
-    color: var(--plum);
-    font-weight: bold;
-    letter-spacing: -0.01em;
-    line-height: 1.15;
-    margin-bottom: 12px;
-  }
+@keyframes twinkle {
+  from { opacity: var(--lo, .05); }
+  to   { opacity: var(--hi, .55); }
+}
 
-  .title-page .subtitle {
-    font-size: 1.15em;
-    color: var(--copper);
-    font-style: italic;
-    margin-bottom: 36px;
-  }
+.ember {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #d09040;
+  animation: floatup var(--fd, 14s) var(--fdelay, 0s) infinite linear;
+  opacity: 0;
+}
 
-  .title-page .rule-copper {
-    width: 80px;
-    height: 2px;
-    background: var(--copper);
-    margin: 28px auto;
-  }
+@keyframes floatup {
+  0%   { transform: translate(0, 0) scale(1);   opacity: 0; }
+  8%   { opacity: .7; }
+  85%  { opacity: .12; }
+  100% { transform: translate(var(--fx, 10px), var(--fy, -400px)) scale(.2); opacity: 0; }
+}
 
-  .title-page .themes {
-    font-size: 0.85em;
-    color: var(--plum-mid);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    line-height: 2.2;
-  }
+/* slow-moving smoke rings */
+.smoke {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(180, 130, 60, 0.025);
+  animation: smokerise var(--sd, 30s) var(--sdelay, 0s) infinite linear;
+}
 
-  .ornament {
-    color: var(--copper);
-    font-size: 1.6em;
-    text-align: center;
-    display: block;
-    margin: 48px 0;
-    user-select: none;
-  }
+@keyframes smokerise {
+  0%   { transform: scale(0.2) translateY(0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: scale(4) translateY(-120px); opacity: 0; }
+}
 
-  /* ── Preamble ─────────────────────────────────────────────────── */
-  .preamble {
-    font-style: italic;
-    color: var(--plum-mid);
-    font-size: 0.93em;
-    padding: 28px 0;
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    margin-bottom: 80px;
-    line-height: 1.9;
-  }
+/* ═══════════════════════════════════════
+   NOISE TEXTURE OVERLAY
+═══════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
-  /* ── Section headings ─────────────────────────────────────────── */
-  .section {
-    margin-top: 80px;
-    padding-top: 60px;
-    border-top: 2px solid var(--copper);
-  }
+/* Vignette */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.65) 100%);
+}
 
-  .section-number {
-    display: block;
-    font-size: 0.72em;
-    color: var(--copper);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
+/* ═══════════════════════════════════════
+   LAYOUT WRAPPER
+═══════════════════════════════════════ */
+.wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 72px 220px;
+}
 
-  .section h2 {
-    font-size: 1.85em;
-    color: var(--plum);
-    font-weight: bold;
-    line-height: 1.2;
-    margin-bottom: 40px;
-  }
+/* ═══════════════════════════════════════
+   MASTHEAD — ART DECO
+═══════════════════════════════════════ */
+.masthead {
+  padding: 100px 0 100px;
+  text-align: center;
+  position: relative;
+}
 
-  /* ── Block quotation ──────────────────────────────────────────── */
-  .quote-block {
-    background: var(--ivory2);
-    border-left: 5px solid var(--copper);
-    padding: 32px 36px 28px 40px;
-    margin: 48px 0;
-    position: relative;
-  }
+.masthead::before,
+.masthead::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 0; right: 0;
+  border-top: 1px solid #4a3218;
+}
+.masthead::before { top: 44px; box-shadow: 0 4px 0 0 #1e0e04; }
+.masthead::after  { bottom: 44px; box-shadow: 0 4px 0 0 #1e0e04; }
 
-  .quote-block::before {
-    content: '\201C';
-    position: absolute;
-    top: 12px;
-    left: 14px;
-    font-size: 3.2em;
-    color: var(--copper);
-    line-height: 1;
-    font-family: Georgia, serif;
-  }
+.mast-pillar {
+  width: 1px;
+  height: 110px;
+  background: linear-gradient(to bottom, transparent, #9a7038 60%, transparent);
+  margin: 0 auto 52px;
+  animation: fadeUp 2.5s ease both;
+  position: relative;
+}
+.mast-pillar::after {
+  content: '◆';
+  position: absolute;
+  bottom: -0.65rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.42rem;
+  color: #9a7038;
+}
 
-  .quote-block .quote-text {
-    font-style: italic;
-    color: var(--plum-mid);
-    font-size: 0.97em;
-    line-height: 1.9;
-    padding-top: 8px;
-  }
+.epigraph-block {
+  margin-bottom: 64px;
+  animation: fadeUp 2s ease both 0.3s;
+}
 
-  .quote-block .attribution {
-    text-align: right;
-    font-size: 0.82em;
-    color: var(--copper);
-    font-style: italic;
-    margin-top: 20px;
-    padding-top: 14px;
-    border-top: 1px solid var(--rule);
-  }
+.epigraph {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #9a7840;
+  letter-spacing: 0.06em;
+  line-height: 2.2;
+}
 
-  /* ── Body paragraphs ──────────────────────────────────────────── */
-  .body-text {
-    color: var(--ink);
-    text-align: justify;
-    hyphens: auto;
-    margin: 24px 0;
-    font-size: 1em;
-  }
+.epigraph-attr {
+  display: block;
+  font-style: normal;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.5rem;
+  letter-spacing: 0.5em;
+  color: #4a3218;
+  margin-top: 14px;
+  text-transform: uppercase;
+}
 
-  /* ── Taupe divider ────────────────────────────────────────────── */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 48px 0;
-  }
+.deco-band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  animation: fadeUp 2s ease both 0.45s;
+}
+.deco-band::before,
+.deco-band::after {
+  content: '';
+  width: 72px;
+  height: 1px;
+}
+.deco-band::before { background: linear-gradient(to right, transparent, #6a4820); }
+.deco-band::after  { background: linear-gradient(to left,  transparent, #6a4820); }
+.deco-gem { font-size: 0.4rem; color: #8a6028; letter-spacing: 0.3em; }
 
-  /* ── Closing epigraph ─────────────────────────────────────────── */
-  .closing {
-    text-align: center;
-    padding: 72px 0 60px;
-    border-top: 2px solid var(--copper);
-    margin-top: 80px;
-  }
+.kicker {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.48rem;
+  letter-spacing: 0.72em;
+  text-transform: uppercase;
+  color: #9a7038;
+  margin-bottom: 28px;
+  animation: fadeUp 2s ease both 0.5s;
+}
 
-  .closing .epigraph-line {
-    font-style: italic;
-    color: var(--plum);
-    font-size: 1.3em;
-    line-height: 1.7;
-    margin: 8px 0;
-  }
+h1.main-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(44px, 8vw, 96px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.0;
+  color: #faeacc;
+  letter-spacing: -0.02em;
+  animation: fadeUp 2s ease both 0.7s;
+  text-shadow: 0 0 120px rgba(180, 120, 30, 0.15);
+}
 
-  /* ── Sticky header ────────────────────────────────────────────── */
-  .site-header {
-    position: sticky;
-    top: 0;
-    background: var(--ivory);
-    border-bottom: 1px solid var(--rule);
-    padding: 10px 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 0.78em;
-    color: var(--faint);
-    font-style: italic;
-  }
+h1.main-title .ghost {
+  display: block;
+  font-size: 0.37em;
+  font-weight: 700;
+  font-style: normal;
+  font-family: 'Bodoni Moda', serif;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  margin-top: 30px;
+  color: #d4a040;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.9), 0 0 36px rgba(180,110,20,0.2);
+  padding: 16px 0;
+  border-top: 1px solid #4a3018;
+  border-bottom: 1px solid #4a3018;
+  position: relative;
+}
+h1.main-title .ghost::before,
+h1.main-title .ghost::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: #2a1608;
+}
+h1.main-title .ghost::before { top: 3px; }
+h1.main-title .ghost::after  { bottom: 3px; }
 
-  .site-header span { color: var(--copper); }
+.deck {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: #b89060;
+  line-height: 1.85;
+  max-width: 640px;
+  margin: 44px auto 0;
+  animation: fadeUp 2s ease both 1.1s;
+}
 
-  /* ── Back to top ──────────────────────────────────────────────── */
-  #back-top {
-    position: fixed;
-    bottom: 36px;
-    right: 36px;
-    background: var(--plum);
-    color: var(--ivory);
-    border: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    font-size: 1.2em;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.3s;
-    z-index: 99;
-  }
-  #back-top.visible { opacity: 1; }
-  #back-top:hover { background: var(--copper); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
-  /* ── Responsive ───────────────────────────────────────────────── */
-  @media (max-width: 600px) {
-    body { font-size: 16px; padding: 0 20px 80px; }
-    .title-page h1 { font-size: 2.1em; }
-    .section h2 { font-size: 1.45em; }
-    .quote-block { padding: 24px 20px 20px 28px; }
-    #back-top { bottom: 20px; right: 20px; }
-  }
+/* ═══════════════════════════════════════
+   ORNAMENTAL RULES — ART DECO
+═══════════════════════════════════════ */
+.rule-o {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 96px 0;
+  position: relative;
+}
+
+/* Double-line rule: main line + shadow line offset */
+.rule-o::before, .rule-o::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #5a3a18, #3a2010, transparent);
+  box-shadow: 0 3px 0 0 #1a0c04;
+}
+
+.rule-g {
+  font-size: 0.68rem;
+  color: #7a5a28;
+  letter-spacing: 0.8em;
+  flex-shrink: 0;
+  text-shadow: 0 0 20px rgba(160, 100, 20, 0.5);
+  font-family: 'Bodoni Moda', serif;
+}
+
+hr.sb {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 96px 0;
+  position: relative;
+}
+
+hr.sb::after {
+  content: '◆';
+  font-size: 0.55rem;
+  color: var(--ink-deep);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  padding: 0 24px;
+}
+
+/* ═══════════════════════════════════════
+   SECTIONS
+═══════════════════════════════════════ */
+.section {
+  margin-bottom: 120px;
+}
+
+.sec-hd {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.sec-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--paper);
+  line-height: 1;
+  flex-shrink: 0;
+  -webkit-text-stroke: 1px #5a3e18;
+  padding-top: 2px;
+  text-shadow: none;
+  user-select: none;
+}
+
+.sec-tb {
+  border-left: 2px solid var(--accent);
+  box-shadow: -4px 0 0 0 #2a1408;
+  padding-left: 24px;
+  padding-top: 8px;
+}
+
+.sec-s {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.47rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  display: block;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+  font-weight: 700;
+  font-style: italic;
+  color: #f0d888;
+  line-height: 1.28;
+}
+
+/* ═══════════════════════════════════════
+   BODY TEXT
+═══════════════════════════════════════ */
+p {
+  font-family: 'IM Fell English', serif;
+  font-size: 1.1rem;
+  line-height: 2.1;
+  color: #ead0a4;
+  margin-bottom: 34px;
+}
+
+.dc::first-letter {
+  font-family: 'Playfair Display', serif;
+  font-size: 6.2rem;
+  font-weight: 900;
+  float: left;
+  line-height: 0.65;
+  margin: 18px 16px 0 -6px;
+  color: var(--amber);
+  text-shadow: 0 0 40px rgba(200, 130, 30, 0.4), 0 2px 4px rgba(0,0,0,0.8);
+}
+
+p em   { font-style: italic; color: #ffd060; }
+p strong { font-weight: 700; color: #fef0c0; font-style: italic; }
+
+/* ═══════════════════════════════════════
+   PULL QUOTES
+═══════════════════════════════════════ */
+.pq {
+  position: relative;
+  padding: 56px 72px 56px 0;
+  margin: 96px 0;
+  border-right: 3px solid var(--accent);
+  text-align: right;
+}
+
+.pq::before {
+  content: '\201C';
+  font-family: 'Playfair Display', serif;
+  font-size: 240px;
+  line-height: 0.38;
+  color: #130a04;
+  position: absolute;
+  right: 12px;
+  top: 16px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.pq p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  font-weight: 400;
+  color: #f5c850;
+  line-height: 1.48;
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-shadow: 0 0 60px rgba(200, 150, 30, 0.2);
+}
+
+.pq cite {
+  display: block;
+  margin-top: 24px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.45rem;
+  letter-spacing: 0.4em;
+  color: var(--ink-ghost);
+  text-transform: uppercase;
+  font-style: normal;
+}
+
+/* ═══════════════════════════════════════
+   VERSE BLOCKS
+═══════════════════════════════════════ */
+.verse {
+  padding: 48px 0 48px 64px;
+  margin: 80px 0;
+  border-left: 1px solid var(--border-2);
+  position: relative;
+}
+
+.verse::before {
+  content: attr(data-poet);
+  position: absolute;
+  top: -1px;
+  left: 0;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: #4a3415;
+  background: var(--paper);
+  padding-right: 18px;
+  transform: translateY(-50%);
+}
+
+.verse p {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #a07848;
+  line-height: 2.3;
+  margin: 0;
+}
+
+.verse p em { color: #c8a060; font-style: normal; }
+
+/* ═══════════════════════════════════════
+   REVELATION / IMMERSIVE BOX
+═══════════════════════════════════════ */
+.rev {
+  margin: 96px 0;
+  padding: 72px 64px;
+  background: linear-gradient(135deg, #0d0909 0%, #100b10 100%);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  position: relative;
+}
+
+.rev::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(160, 80, 20, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.rev-lbl {
+  position: absolute;
+  top: -1px;
+  left: 52px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.5em;
+  color: var(--amber);
+  text-transform: uppercase;
+  background: #0d0909;
+  padding: 0 16px;
+  transform: translateY(-50%);
+}
+
+.rev p {
+  font-size: 0.97rem;
+  color: #b09060;
+  line-height: 2.1;
+  font-style: italic;
+  margin-bottom: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.rev p:last-child { margin: 0; }
+
+/* ═══════════════════════════════════════
+   DEFINITION BOXES
+═══════════════════════════════════════ */
+.def-box {
+  margin: 80px 0;
+  padding: 60px 56px;
+  background: linear-gradient(160deg, #09070c 0%, #0d0a10 100%);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.def-box::before {
+  content: attr(data-term);
+  position: absolute;
+  top: -1px;
+  left: 44px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.5em;
+  color: var(--amber);
+  text-transform: uppercase;
+  background: #09070c;
+  padding: 0 16px;
+  transform: translateY(-50%);
+}
+
+.def-box::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid #1e1208;
+  pointer-events: none;
+}
+
+.def-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f0d060;
+  margin-bottom: 22px;
+  line-height: 1.32;
+}
+
+.def-box p {
+  font-size: 0.97rem;
+  color: #9a7848;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.def-box p:last-of-type { margin-bottom: 0; }
+
+.def-sub {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #4a3415;
+  display: block;
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+/* ═══════════════════════════════════════
+   INSET (Debord quote block)
+═══════════════════════════════════════ */
+.inset {
+  background: #0d0810;
+  border: 1px solid #1e1208;
+  border-left: 3px solid var(--accent);
+  padding: 40px 48px;
+  margin: 64px 0;
+  position: relative;
+}
+
+.inset::before {
+  content: attr(data-label);
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--ink-ghost);
+  position: absolute;
+  top: -1px;
+  left: 40px;
+  background: #0d0810;
+  padding: 0 12px;
+  transform: translateY(-50%);
+}
+
+.inset p {
+  font-size: 0.97rem;
+  color: #9a7848;
+  line-height: 2;
+  font-style: italic;
+  margin-bottom: 16px;
+}
+
+.inset p:last-child { margin: 0; }
+
+/* ═══════════════════════════════════════
+   DONNE CENTREPIECE
+═══════════════════════════════════════ */
+.donne-piece {
+  margin: 112px -72px;
+  padding: 100px 140px;
+  background: linear-gradient(160deg, #0b0710 0%, #0e0b08 60%, #0b0710 100%);
+  border-top: 1px solid #281508;
+  border-bottom: 1px solid #281508;
+  text-align: center;
+  position: relative;
+}
+
+.donne-piece::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(160, 80, 20, 0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.donne-piece::after {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border: 1px solid #1c1008;
+  pointer-events: none;
+}
+
+.donne-opener {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 4vw, 3.2rem);
+  font-weight: 900;
+  font-style: italic;
+  color: #f5d870;
+  line-height: 1.18;
+  margin-bottom: 44px;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 80px rgba(200, 150, 30, 0.25);
+}
+
+.donne-body {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1.08rem;
+  color: #a88050;
+  line-height: 2.1;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════
+   TRIPTYCH
+═══════════════════════════════════════ */
+.triptych {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid var(--border);
+  margin: 80px 0;
+  position: relative;
+}
+
+.triptych::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(120, 60, 10, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.tri-panel {
+  padding: 40px 32px;
+  border-right: 1px solid var(--border);
+  position: relative;
+}
+
+.tri-panel:last-child { border-right: none; }
+
+.tri-title {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.48rem;
+  letter-spacing: 0.38em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  display: block;
+}
+
+.tri-panel p {
+  font-size: 0.88rem;
+  line-height: 1.9;
+  color: #7a5830;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════
+   MANIFESTO / THESES
+═══════════════════════════════════════ */
+.manifesto {
+  margin: 96px 0;
+}
+
+.thesis {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  gap: 0 36px;
+  margin-bottom: 56px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.thesis:last-child { border-bottom: none; }
+
+.th-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--paper);
+  -webkit-text-stroke: 1px #4a3415;
+  line-height: 1;
+  padding-top: 6px;
+  text-align: right;
+  user-select: none;
+}
+
+.th-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #f0c860;
+  margin-bottom: 20px;
+  line-height: 1.35;
+}
+
+.th-body p {
+  font-size: 0.97rem;
+  line-height: 2;
+  margin: 0;
+  color: #a88050;
+}
+
+/* ═══════════════════════════════════════
+   GRAFFITI STRIP
+═══════════════════════════════════════ */
+.graffiti-strip {
+  margin: 80px 0;
+  padding: 48px 56px;
+  background: #08060c;
+  border-left: 3px solid var(--accent);
+  border-right: 3px solid var(--accent);
+  position: relative;
+}
+
+.graffiti-strip p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #8a6030;
+  line-height: 2;
+  text-align: center;
+  margin: 0;
+}
+
+.graffiti-strip p strong {
+  color: #e8b840;
+  font-size: 1.15em;
+  text-shadow: 0 0 40px rgba(200, 140, 20, 0.3);
+}
+
+.gs-attr {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.44em;
+  text-transform: uppercase;
+  color: #4a3215;
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════
+   MARGIN NOTES
+═══════════════════════════════════════ */
+.margin-note {
+  float: right;
+  width: 185px;
+  margin: 4px -225px 20px 0;
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: #5a4228;
+  border-top: 1px solid var(--border-2);
+  padding-top: 10px;
+}
+
+/* ═══════════════════════════════════════
+   INCANTATION
+═══════════════════════════════════════ */
+.incantation {
+  margin: 112px 0;
+  text-align: center;
+  position: relative;
+}
+
+.incantation::before {
+  content: '';
+  position: absolute;
+  inset: -40px;
+  background: radial-gradient(ellipse at center, rgba(150, 80, 10, 0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.incantation p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  font-weight: 400;
+  color: #907040;
+  line-height: 1.8;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.incantation p.lb {
+  color: #f5c840;
+  font-weight: 700;
+  font-size: clamp(1.2rem, 2.5vw, 1.85rem);
+  text-shadow: 0 0 60px rgba(200, 150, 20, 0.25);
+}
+
+.incantation p.lg {
+  color: var(--ink-deep);
+  font-size: clamp(0.8rem, 1.4vw, 1rem);
+}
+
+/* ═══════════════════════════════════════
+   CODA / FOOTER
+═══════════════════════════════════════ */
+.coda {
+  margin-top: 140px;
+  padding-top: 64px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+
+.coda h4 {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  color: #4a3415;
+  margin-bottom: 24px;
+}
+
+.coda p {
+  font-size: 0.8rem;
+  color: #5e4228;
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ═══════════════════════════════════════
+   CUSTOM SCROLLBAR
+═══════════════════════════════════════ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #080408; }
+::-webkit-scrollbar-thumb { background: #3a2010; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #6a4020; }
+
+/* ═══════════════════════════════════════
+   SELECTION
+═══════════════════════════════════════ */
+::selection {
+  background: rgba(160, 100, 20, 0.35);
+  color: #faeacc;
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media (max-width: 900px) {
+  html { font-size: 16px; }
+  .wrap { padding: 0 32px 160px; }
+  .donne-piece { margin: 90px -32px; padding: 70px 40px; }
+  .margin-note { display: none; }
+  .calli-banner { margin: 72px -32px; padding: 40px 32px; flex-direction: column; gap: 28px; }
+  .calli-chars.vertical { writing-mode: horizontal-tb; }
+}
+
+@media (max-width: 680px) {
+  html { font-size: 15px; }
+  .wrap { padding: 0 24px 120px; }
+  .triptych { grid-template-columns: 1fr; }
+  .tri-panel { border-right: none; border-bottom: 1px solid var(--border); }
+  .tri-panel:last-child { border-bottom: none; }
+  .coda { grid-template-columns: 1fr; gap: 40px; }
+  .pq { padding: 40px 40px 40px 0; }
+  .donne-piece { margin: 72px -24px; padding: 56px 28px; }
+  .calli-banner { margin: 64px -24px; padding: 36px 24px; }
+  .calli-inline { flex-direction: column; gap: 20px; }
+  .calli-chars { font-size: clamp(2rem, 8vw, 3.5rem) !important; }
+}
+
+/* ═══════════════════════════════════════
+   HOVER GLOW ON SECTION NUMBERS
+═══════════════════════════════════════ */
+.sec-n {
+  transition: -webkit-text-stroke 0.4s ease, text-shadow 0.4s ease;
+  cursor: default;
+}
+.section:hover .sec-n {
+  -webkit-text-stroke: 1px #9a6028;
+  text-shadow: 0 0 40px rgba(160, 90, 20, 0.25);
+}
+
+/* ═══════════════════════════════════════
+   CHINESE CALLIGRAPHY PANELS
+═══════════════════════════════════════ */
+
+/* Full-bleed banner — characters float large across the page */
+.calli-banner {
+  margin: 72px -72px;
+  padding: 60px 72px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 56px;
+}
+
+.calli-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0e090f 0%, #120e08 50%, #0e090f 100%);
+  border-top: 1px solid #4a2818;
+  border-bottom: 1px solid #4a2818;
+}
+
+.calli-banner::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-top: 1px solid #221008;
+  border-bottom: 1px solid #221008;
+  pointer-events: none;
+}
+
+/* The large Chinese characters themselves */
+.calli-chars {
+  font-family: 'Noto Serif SC', 'Noto Serif CJK SC', 'STSong', 'SimSun', 'Source Han Serif SC', serif;
+  font-size: clamp(3.8rem, 8.5vw, 7.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #c89838;
+  text-shadow:
+    0 0 40px rgba(200, 140, 40, 0.55),
+    0 0 90px rgba(180, 120, 30, 0.3),
+    0 0 160px rgba(160, 100, 20, 0.15);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  writing-mode: horizontal-tb;
+  user-select: none;
+}
+
+/* Vertical writing variant */
+.calli-chars.vertical {
+  writing-mode: vertical-rl;
+  font-size: clamp(3rem, 6.5vw, 5.8rem);
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  -webkit-text-stroke: 1.5px #c89838;
+}
+
+/* Solid warm gold variant for inline passages */
+.calli-chars.solid {
+  color: #dba832;
+  -webkit-text-stroke: 0;
+  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
+  text-shadow:
+    0 2px 6px rgba(0,0,0,0.95),
+    0 0 50px rgba(200, 140, 30, 0.4),
+    0 0 100px rgba(180, 110, 20, 0.2);
+}
+
+/* Text content beside the characters */
+.calli-text {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.calli-text .calli-source {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.44rem;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: #6a4820;
+  margin-bottom: 14px;
+}
+
+.calli-text .calli-original {
+  font-family: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+  font-size: 1.05rem;
+  color: #9a7040;
+  line-height: 1.8;
+  margin-bottom: 14px;
+  letter-spacing: 0.06em;
+}
+
+.calli-text .calli-translation {
+  font-family: 'IM Fell English', serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #c8a870;
+  line-height: 1.85;
+  border-left: 2px solid #4a2e10;
+  padding-left: 18px;
+  margin: 0;
+}
+
+.calli-text .calli-attr {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 0.42rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #4a3010;
+  margin-top: 16px;
+}
+
+/* Narrow inline panel — floats within text flow */
+.calli-inline {
+  display: flex;
+  align-items: flex-start;
+  gap: 36px;
+  margin: 64px 0;
+  padding: 48px 48px;
+  background: #09060d;
+  border-left: 3px solid #6a4010;
+  position: relative;
+}
+
+.calli-inline::after {
+  content: '';
+  position: absolute;
+  inset: 5px 0 5px 0;
+  border-left: 1px solid #2a1808;
+  pointer-events: none;
+}
+
+.calli-inline .calli-chars {
+  font-size: clamp(2.6rem, 5.5vw, 4.6rem);
+}
+
+.calli-inline .calli-text .calli-translation {
+  font-size: 0.95rem;
+  color: #b89060;
+}
+
+/* Centre-piece — huge characters centred alone */
+.calli-centre {
+  text-align: center;
+  margin: 88px 0;
+  padding: 68px 0;
+  position: relative;
+}
+
+.calli-centre::before,
+.calli-centre::after {
+  content: '';
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #3a2010, transparent);
+}
+.calli-centre::before { top: 0; }
+.calli-centre::after  { bottom: 0; }
+
+.calli-centre .calli-chars {
+  font-size: clamp(4.5rem, 11vw, 9.5rem);
+  display: block;
+  margin-bottom: 32px;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #b08828;
+  text-shadow:
+    0 0 60px rgba(180, 120, 20, 0.55),
+    0 0 120px rgba(160, 100, 10, 0.3),
+    0 0 200px rgba(140, 80, 5, 0.15);
+}
+
+.calli-centre .calli-text {
+  max-width: 560px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.calli-centre .calli-text .calli-translation {
+  border-left: none;
+  padding-left: 0;
+  text-align: center;
+  font-size: 1.05rem;
+  color: #c0924a;
+}
+
+/* ═══════════════════════════════════════
+   PROGRESS BAR
+═══════════════════════════════════════ */
+#progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(to right, #5a3018, #c08030, #f0c850);
+  z-index: 1000;
+  transition: width 0.1s linear;
+}
 
 </style>
 </head>
 <body>
 
-<div id="progress"></div>
+<div id="progress-bar"></div>
+<div id="cosmos"></div>
 
-<header class="site-header">
-  <span>The Atmosphere of Human Systems</span>
-  <em>Donald Innes Davies in Dialogue &nbsp;&middot;&nbsp; 2026</em>
+<div class="wrap">
+
+<!-- ══════════════════════════════════════
+     MASTHEAD
+══════════════════════════════════════ -->
+<header class="masthead">
+  <div class="mast-pillar"></div>
+  <div class="epigraph-block">
+    <p class="epigraph">
+      "For God's sake hold your tongue, and let me love —"<br>
+      "She's all States, and all Princes, I, Nothing else is."<br>
+      "We are tapers too, and at our owne cost die."
+      <span class="epigraph-attr">John Donne · The Canonization · The Sun Rising · A Valediction · 1633</span>
+    </p>
+  </div>
+  <div class="deco-band"><span class="deco-gem">◆ ◆ ◆</span></div>
+  <span class="kicker">A Visionary, Heretical &amp; Exhaustive Inquiry — Complete &amp; Fused</span>
+  <h1 class="main-title">
+    ALL COHERENCE GONE
+    <span class="ghost">On Salons · Cabarets · the Situationist Inferno · &amp; the Frame That Dissolves Itself</span>
+  </h1>
+  <p class="deck">Being a fevered, comprehensive, and unapologetically excessive anatomy of the rooms in which civilization has occasionally, dangerously, scandalously remembered itself — and the three centuries of fires deliberately lit there to burn the forgetting away; together with a theoretical paper on atmosphere, subversion, and the constructed moment</p>
 </header>
 
-<!-- ═══ TITLE PAGE ════════════════════════════════════════════════ -->
-<div class="title-page">
-  <h1>The Atmosphere<br>of Human Systems</h1>
-  <p class="subtitle">Donald Innes Davies in Dialogue</p>
-  <div class="rule-copper"></div>
-  <div class="themes">
-    On Organisational Energy<br>
-    Gestalt Relational Fields<br>
-    Human Toroidal Electromagnetic Fields<br>
-    Shifting Atmospheres<br>
-    Reichian Orgone Theory
+<div class="rule-o"><span class="rule-g">✦ I ✦</span></div>
+
+<!-- ══════════════════════════════════════
+     SECTION I — THE SALON
+══════════════════════════════════════ -->
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-n">I</div>
+    <div class="sec-tb">
+      <span class="sec-s">On the Architecture of Consciousness</span>
+      <h2>The Room as Weapon, the Candle as Argument, the Salonnière as Invisible Architect of the Real</h2>
+    </div>
   </div>
-  <div class="rule-copper" style="margin-top:32px;"></div>
+
+  <p class="dc">Before the idea, the room. Before the room, someone — a woman, almost always, history being the pitiless and ironic instrument it is — decided that twelve people in a particular arrangement, fed a particular wine, starved of a particular comfort, placed in proximity to particular antagonisms they had not anticipated, would produce something that no single one of them could have imagined alone. This is not hospitality. This is not even art. This is <em>ontological engineering</em> — the deliberate, meticulous construction of conditions under which the self must exceed itself or be diminished by the attempt. The Parisian salon of the seventeenth and eighteenth centuries was a machine for the production of new kinds of being, wearing the exquisite disguise of an invitation to supper.</p>
+
+  <p>There is a peculiar violence in the idea of a room. Not the violence of walls — their enforced limits, their cold refusals — but the violence of <em>invitation</em>: the way a room, when arranged with intent, commands a particular quality of consciousness from all who enter. The salon understood this with terrifying precision. It was not a room for gathering. It was a room for <strong>becoming</strong>.</p>
+
+  <p>To call it a machine is not to strip it of warmth. The machine ran on warmth — on the particular quality of light produced by many candles in a low room, on the heat generated by bodies pressed into proximity with bodies they would normally, in the regulated architecture of aristocratic life, never touch. The room itself was the first argument. <em>The arrangement of chairs was already a theory.</em> Who sat beside whom, who was placed where the conversation would naturally arrive at them, who was positioned in the corner where ideas went to die — all of this was the salonnière's invisible score, played before a note was sounded.</p>
+
+  <div class="def-box" data-term="Definition · The Salon">
+    <h3>A Machine for Exceeding the Self</h3>
+    <p>The Parisian salon (from the French grand room, the <em>salon de compagnie</em>) was a regular, curated gathering held in a private home — almost always hosted by a woman of means and intellectual ambition — in which philosophers, artists, scientists, politicians, and writers were brought into enforced proximity and required by social convention to engage with one another directly, immediately, and without the protections of print.</p>
+    <p>Unlike the academy, which sorted knowledge into disciplines and bodies into ranks, the salon was radically horizontal: the mathematician sat beside the poet, the atheist beside the abbé, the aristocrat beside the arriviste. Unlike the coffeehouse, which was public and therefore managed, the salon was intimate — governed by a host whose invisible pressure calibrated everything. Unlike the printed page, which allowed ideas to travel at the speed of light but arrive cold, the salon required ideas to be performed in front of witnesses who were already forming their objections while you spoke.</p>
+    <p>The salon was, in short, the only space in which the Enlightenment could happen to its full depth. Everything else was preparation. Everything else was aftermath.</p>
+    <span class="def-sub">Paris, 1630–1789 · The Republic of Letters incarnate</span>
+  </div>
+
+  <p>What the salonnière — Madame de Staël, Madame Récamier, Julie de Lespinasse — understood was that the arrangement of bodies in a space constitutes a kind of epistemology. Who sits where, who speaks first, what is served and when: these are not peripheral questions of hospitality but the very machinery of thought. Philosophy was not imported into the salon. It <em>emerged from it</em>, the way heat emerges from gathered bodies in winter.</p>
+
+  <!-- ✦ CALLIGRAPHY I ✦ -->
+  <div class="calli-banner">
+    <div class="calli-chars vertical">獨學無友<br>孤陋寡聞</div>
+    <div class="calli-text">
+      <span class="calli-source">Confucius · Book of Rites · Xueji · c. 200 BCE</span>
+      <p class="calli-original">獨學而無友，則孤陋而寡聞。</p>
+      <p class="calli-translation">To study alone without companions is to remain narrow and ill-informed. The mind that does not press itself against other minds stays small — however fierce its solitary fire. Learning is not a private act; it is a collision.</p>
+      <span class="calli-attr">禮記 · 學記 — The Book of Rites</span>
+    </div>
+  </div>
+
+  <p>The historian Dena Goodman has argued that salonnières were not social climbers but <em>self-educated and educating women who adopted and implemented the values of the Enlightenment Republic of Letters</em> and used them to reshape the salon to their own intellectual needs. This is true and crucial, but does not go far enough. Marie-Thérèse Rodet Geoffrin — the daughter of a valet who married into money and then used that money to fund one of the greatest intellectual enterprises of the century — did not merely implement values. She <strong>created the laboratory conditions</strong> in which values could be challenged, cross-contaminated, mutated into positions their holders had not previously imagined holding. She hosted artists every Monday and philosophes every Wednesday for nearly three decades. She personally contributed over 100,000 livres to finance the Encyclopédie when royal censors threatened to shut it down. The democratic blueprint of the modern world was workshopped in her drawing room. She was not mentioned in its pages.</p>
+
+  <div class="margin-note">The salonnière did not host a conversation. She conducted a field of force, calibrated to productive friction — and concealed the conducting absolutely.</div>
+
+  <p>Her salon operated under a rule that is either a paradox or the deepest possible wisdom: guests could debate anything except religion and government. This was the most productive constraint imaginable — a fiction of neutrality that allowed the most subversive ideas in Europe to develop in the only space where they were safe enough to become fully formed. You cannot think dangerously in danger. The salon manufactured safety, and safety manufactured the ideas that ended the Ancien Régime. Geoffrin ruled her domain <em>with tact and strictness</em>. When guests lost their temper she would halt the conversation entirely until the atmosphere recovered. She was not managing politeness. She was protecting the fragility of thought at the moment of its greatest vulnerability: when it is almost ready to become action.</p>
+
+  <p>Consider what Madame de Staël actually understood — what she knew in her nerves before she knew it in her philosophy. She understood that <strong>consciousness is not individual</strong>. It never was. The lonely Cartesian thinker, the isolated ego producing ideas from its own private substance — this is the most successful lie ever told, the founding mythology of a modernity that needed to believe thought could be owned, bottled, sold. De Staël's salon gave the lie to the lie every Thursday evening. She gathered the finest minds in France into a room and lit them against each other the way you strike flint against steel — not to hurt them, but to get fire. And what fire: Voltaire's wit cracking against Rousseau's sentimentality; the Abbé's theology dissolving in the acid of the Encyclopédistes; the whole system of ideas that ran Europe conducted not on the page, in the usual safe distance of print, but <em>in real time, in a room, in front of witnesses who had to respond immediately or be annihilated</em>.</p>
+
+  <p>Denis Diderot, who owed his intellectual life to the salons and knew it, insisted that the presence of women in intellectual discussion <em>made it necessary to discuss the driest subjects with clarity and charm</em>. Clarity and charm are not decorative qualities. They are the conditions under which ideas become communicable — which is to say, the conditions under which ideas become real. An idea that cannot be expressed with both precision and fire is an idea that has not yet been fully thought. The salon forced ideas to the point of expression. It was a furnace, not a library.</p>
+
+  <!-- ✦ CALLIGRAPHY II ✦ -->
+  <div class="calli-inline">
+    <div class="calli-chars solid">知之者不如好之者<br>好之者不如樂之者</div>
+    <div class="calli-text">
+      <span class="calli-source">Confucius · The Analects · VI:20 · c. 479 BCE</span>
+      <p class="calli-translation">Those who merely know something are not as good as those who love it; those who love it are not as good as those who delight in it. The salon understood this before philosophy had a name for it: the room arranged so that ideas became not duties but pleasures — and pleasure the condition of their deepest truth.</p>
+      <span class="calli-attr">論語 · 雍也 — The Analects of Confucius</span>
+    </div>
+  </div>
+
+  <p>The salons also performed a function that no university of the time could perform: they were the first truly <em>interdisciplinary</em> institution in the modern sense. In Madame Necker's salon on a Tuesday evening, Buffon the naturalist might sit beside Marmontel the novelist beside Grimm the critic beside the Abbé Morellet the economist. What crossed between them was not merely information but <strong>cognitive style</strong> — the naturalist's habit of looking for pattern, the novelist's habit of attending to the particular, the economist's habit of thinking in aggregates — all pressing against each other in a single conversation until something new emerged that none of them could have produced alone.</p>
+
+  <div class="verse" data-poet="John Donne · The Extasie · 1633">
+    <p>Where, like a pillow on a bed,<br>
+    A pregnant banke swel'd up, to rest<br>
+    The violet's reclining head,<br>
+    Sat we two, one another's best.<br><br>
+    <em>Our hands were firmly cemented</em><br>
+    With a fast balme, which thence did spring,<br>
+    Our eye-beames twisted, and did thred<br>
+    Our eyes, upon one double string;<br>
+    So to'entergraft our hands, as yet<br>
+    Was all the meanes to make us one,<br>
+    And pictures in our eyes to get<br>
+    Was all our propagation.</p>
+  </div>
+
+  <!-- ✦ CALLIGRAPHY III ✦ -->
+  <div class="calli-centre">
+    <span class="calli-chars">萬物與我為一</span>
+    <div class="calli-text">
+      <span class="calli-source">Zhuangzi · On Making Things Equal · c. 300 BCE</span>
+      <p class="calli-translation">All things and I are one. The boundary the self draws around itself is a fiction — useful, perhaps, but a fiction. In the salon, in the lovers' embrace, in the drifter's body moving through the city: the boundary thins, becomes permeable, and for a moment the self discovers it was always already the world.</p>
+      <span class="calli-attr">莊子 · 齊物論 — Zhuangzi, Chapter II</span>
+    </div>
+  </div>
+
+  <p>Donne understood this with anatomical precision across every poem he wrote. In <em>The Extasie</em> he insists on the irreducibility of two bodies in proximity — the way that souls, his argument goes, cannot complete their highest transactions without flesh to conduct them through. The lovers achieve their most profound spiritual union precisely because they are two physical bodies on a physical bank: hands touching, eye-beams twisting together in the air between them. The metaphysical proposition is radical: <em>matter is the medium of transcendence</em>. The salon had precisely this proposition. Ideas need bodies to become real. Philosophy needs an audience that breathes back at it. Donne and Madame Geoffrin are arguing the same thing from opposite ends of the century — from the bed and from the drawing room — but the argument is identical: to think at the highest pitch, you need the full resistance of another conscious being present in the same room.</p>
+</section>
+
+<blockquote class="pq">
+  <p>Matter is the medium of transcendence. Ideas need bodies to become real — lungs and breath and the resistance of another mind leaning forward in a chair, demanding you say it more truly than you just did.</p>
+  <cite>Donne · de Staël · Geoffrin · the body between them · the room around all three</cite>
+</blockquote>
+
+<div class="rule-o"><span class="rule-g">✦ II ✦</span></div>
+
+<!-- ══════════════════════════════════════
+     SECTION II — THE CABARET
+══════════════════════════════════════ -->
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-n">II</div>
+    <div class="sec-tb">
+      <span class="sec-s">On Chaos as Sacred Technology</span>
+      <h2>The Cabaret, Le Chat Noir, the Theology of <em>Fumisme</em>, &amp; the Birth of the Avant-Garde as a State of Mind</h2>
+    </div>
+  </div>
+
+  <p class="dc">Now let it all go wrong. Now let the violins play deliberately out of tune. Now let the shadow puppet of the Franco-Prussian War throw itself against a sheet while a poet improvises blasphemies and the aristocrat in the third row — who paid more to enter than the poet earns in a month — discovers to his mounting, private, exhilarated horror that he is being mocked, and that this is the most alive he has felt in years, possibly ever. Now let the anarchist and the duchesse drink from the same bottle of bad wine and discover to their mutual scandal that they find each other magnificent. This is the cabaret, and it is the salon's most dangerous and glorious offspring — the child who burned down the house to prove, irrefutably, that the house had never been the point.</p>
+
+  <div class="def-box" data-term="Definition · The Cabaret Artistique">
+    <h3>Controlled Detonation</h3>
+    <p>The <em>cabaret artistique</em> emerged in Montmartre, Paris, in the 1880s as a deliberate counterpoint to both the managed intellectual discourse of the salon and the populist, censored spectacle of the café-concert. It mixed performance, poetry, music, political satire, visual art, and shadow theatre in an intimate setting where the boundary between performer and audience was systematically, gleefully dissolved.</p>
+    <p>Le Chat Noir, the first and most legendary of these venues, was described by a regular as: <em>ironic, cynical, mystical, religious, revolutionary and reactionary — everything, in other words, but boring.</em> This is not a paradox. This is the programme. The cabaret understood that any fixed identity — political, aesthetic, philosophical — is already a form of managed consciousness. It therefore refused all identities simultaneously, holding them in suspension, using them against each other, finding in that suspension a quality of attention that no settled position could generate.</p>
+    <span class="def-sub">Montmartre, Paris · 1881–1897 · Le Chat Noir · Quat'z'Arts · The Hydropathes · The Incoherents</span>
+  </div>
+
+  <p>Rodolphe Salis opened Le Chat Noir at 84 Boulevard de Rochechouart on the eighteenth of November 1881, and what he opened was not merely a venue but a <strong>theory of culture as permanent emergency</strong>. Where the salon had been a precision instrument — calibrated, controlled, its chaos managed by the salonnière's invisible hand — the cabaret was a detonation. A controlled explosion in a building that turned out to be mostly gunpowder.</p>
+
+  <p>The intellectual atmosphere was sustained by overlapping groups with names chosen to signal their refusal of seriousness: the Hydropathes, founded in 1878 by the poet Émile Goudeau; the Incoherents, founded by Jules Lévy in 1882. They practised what was called <em>fumisme</em> — from the French for chimney sweep, meaning something closer to a systematic, philosophically committed dedication to mockery. Fumisme was the Encyclopédie conducted at high speed, in the dark, with a puppet and a bottle of bad wine. It was, as the art historian Philip Cate has argued, <em>an avant-garde state of mind</em> — not a style but a posture, not an aesthetic but an epistemology. At Le Chat Noir, Alphonse Allais performed comic texts that were indistinguishable from Dadaism thirty years before Dada; Toulouse-Lautrec drew the bodies in a room that had ceased to distinguish between art and life, between audience and spectacle.</p>
+
+  <p>What the cabaret added to the salon's inheritance was <em>the permission to be overwhelmed</em>. The salon had always maintained a kind of cognitive sovereignty — the frame of rational discourse never entirely dissolved. The cabaret attacked that sovereignty directly. The shadow theatre at Le Chat Noir required extraordinary technical skill deployed in the service of apparent effortlessness. The more spectacular the chaos, the more meticulous the preparation. This is the aesthetics of the carnival: the mask of irresponsibility covering a face of furious intention.</p>
+
+  <div class="rev">
+    <div class="rev-lbl">Phenomenology of the Cabaret Night — A Tactile Reconstruction</div>
+    <p>You enter through a low door. The smoke hits you first — not unpleasant, organic, the accumulated breath of several hundred arguments about whether God exists, whether Zola is a genius or merely a thoroughgoing journalist, whether the Republic will hold until Tuesday. Then the light, which is wrong in the best way: too warm, too amber, too close to the light in which people say things they will never say again. Then the noise, which is not noise but texture — human voices weaving through each other at a frequency that bypasses the critical faculties and hits somewhere older and less defended.</p>
+    <p>The master of ceremonies moves through the tables with an aristocratic impudence that simultaneously mocks and celebrates aristocratic impudence. He addresses the well-known patrons by invented titles. He introduces the next act with descriptions that promise something and deliver something adjacent. The aristocrat laughs. The poet in the corner decides the aristocrat's laughter is philosophically significant and writes it down. The shadow play begins: a zinc Napoleon crosses zinc Alps in three seconds, and the crowd cheers, and no one is entirely sure whether they are cheering Napoleon, or the zinc, or the impossibility of rendering history in shadow, or the beautiful absurdity of all three simultaneously.</p>
+    <p>By the time you leave, the night air sharp after the smoke, you are carrying something that was not in you when you entered. You cannot name it precisely. This is not a failure of language. This is the point. The cabaret, like the salon before it, succeeds most completely in the moment when what it has done to you exceeds what it has told you.</p>
+  </div>
+
+  <!-- ✦ CALLIGRAPHY IV ✦ -->
+  <div class="calli-banner">
+    <div class="calli-chars vertical">酒後吐真言<br>醉中見真性</div>
+    <div class="calli-text">
+      <span class="calli-source">Classical Chinese Proverb · Han Dynasty</span>
+      <p class="calli-original">酒後吐真言，醉中見真性。</p>
+      <p class="calli-translation">After wine, true words emerge; in intoxication, one's true nature is seen. The cabaret understood that the critical faculties must sometimes be bypassed for the deeper truth to surface — that the bad wine and the sawdust floor were not failings but instruments of a higher precision.</p>
+      <span class="calli-attr">漢代諺語 — Han Dynasty Proverb</span>
+    </div>
+  </div>
+
+  <p>Donne again. In <em>The Canonization</em> he makes the lovers' love the model of a new heretical theology — <em>we two, he says, are the whole world, and the whole world can go hang itself.</em> Call us what you will, we are made such by love. The lovers have détourned the institution of love — taken its conventional language, its approved social forms, and weaponised them against the very society that authorised them. They have constructed a situation in the middle of the social fabric so total, so self-contained, so <strong>illegibly alive</strong>, that the social fabric cannot assimilate it. It can only canonise it later, once it is safely dead. The cabaret knew this was coming. It did not care. It was too busy being alive.</p>
+
+  <!-- ✦ CALLIGRAPHY V ✦ -->
+  <div class="calli-inline">
+    <div class="calli-chars solid">物極必反</div>
+    <div class="calli-text">
+      <span class="calli-source">I Ching · Book of Changes · c. 1000 BCE</span>
+      <p class="calli-translation">When things reach their extreme, they inevitably reverse. The cabaret pushed the conventions of bourgeois culture to their breaking point — and in that breaking found something that had been there all along, waiting under the cobblestones. Every institution carries within it the conditions of its own subversion. The Chat Noir simply accelerated the discovery.</p>
+      <span class="calli-attr">易經 · 繫辭 — Book of Changes, Commentary</span>
+    </div>
+  </div>
+
+  <div class="triptych">
+    <div class="tri-panel">
+      <span class="tri-title">The Salon</span>
+      <p>Consciousness engineered through calibrated proximity. The salonnière as invisible architect of thought. Ideas crystallized at the friction point between disciplines. Philosophy as social weather, produced by atmospheric conditions that must be created with tremendous care and then concealed absolutely. The machine that looks like a drawing room.</p>
+    </div>
+    <div class="tri-panel">
+      <span class="tri-title">The Cabaret</span>
+      <p>Consciousness detonated through beautiful wreckage. Fumisme as epistemology — the mockery that tells the truth that courtesy cannot. The performance that refuses to know what it is. The aristocrat and the anarchist drinking from the same bottle. Art and life refusing the boundary between them until neither word applies.</p>
+    </div>
+    <div class="tri-panel">
+      <span class="tri-title">The Situation</span>
+      <p>Consciousness ambushed through constructed accident. The Situationist as engineer of the unplanned. Dérive, détournement, the city as unconscious. Everyday life interrupted mid-sentence, held to the light, returned to itself unrecognisably, dangerously, alive with possibilities it had not previously admitted.</p>
+    </div>
+  </div>
+</section>
+
+<div class="donne-piece">
+  <div class="donne-opener">"We are tapers too, and at our owne cost die —"</div>
+  <p class="donne-body">The lovers burn themselves as candles, consuming their own substance to produce light. The wax does not mourn itself. This is not metaphor — it is the literal economy of every genuine cultural act. The salon, the cabaret, the constructed situation: all run on the fuel of the people inside them, who are changed in the burning, who give something real and do not receive it back in the same form. The Chat Noir burned its artists. The salon burned its philosophes. The Situationist International burned itself so completely by 1972 that almost nothing remained but the ideas — which is precisely what should survive, and precisely what did.</p>
 </div>
 
-<!-- ═══ PREAMBLE ══════════════════════════════════════════════════ -->
-<p class="preamble">
-  The following engages with each of Donald Innes Davies&rsquo;s direct quotations from
-  <em>The Atmosphere of Human Systems</em> (2026), drawn from Kevin Flinn&rsquo;s
-  <em>A Web of Relations</em>. Every quotation is preserved in full and in its original form.
-  The commentary between and around them brings Davies into conversation with the theoretical
-  territory mapped in the prior exchange: organisational energy as field phenomenon, Gestalt
-  relational field theory, the toroidal electromagnetic field research of the HeartMath Institute,
-  and Wilhelm Reich&rsquo;s orgone theory and the concept of character armour.
-</p>
+<div class="rule-o"><span class="rule-g">✦ III ✦</span></div>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION I -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">I</span>
-  <h2>The Dedication: Where Philosophy Meets the Body</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Philosophy begins in wonder. Practice begins in noticing.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Dedication, 2026</p>
+<!-- ══════════════════════════════════════
+     SECTION III — THE SITUATIONISTS
+══════════════════════════════════════ -->
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-n">III</div>
+    <div class="sec-tb">
+      <span class="sec-s">On Debord, Vaneigem &amp; the Full Arsenal</span>
+      <h2>The Spectacle Anatomised, Psychogeography Born, the Dérive Theorised, &amp; the City as the Dreaming Unconscious of Civilisation</h2>
+    </div>
   </div>
 
-  <p class="body-text">This single sentence, offered at the book&rsquo;s threshold, is already a field claim. Wonder &mdash; Aristotle&rsquo;s <em>thaumazein</em>, the condition he identified as the origin of all philosophical inquiry &mdash; is not a cognitive state. It is a somatic one. The body opens when it wonders. Breath deepens. The chest expands. The muscular armour that Wilhelm Reich described as the chronic contraction of the defended self momentarily releases. And it is precisely in that release &mdash; in the gap between armature and exposure &mdash; that genuine perception becomes possible.</p>
+  <p class="dc">Then history accelerates past the point of management and arrives at the mid-twentieth century, which is to say: arrives at a catastrophe so total that even the language of catastrophe has been appropriated. The Nazis had used avant-garde aesthetics. The market had learned to sell rebellion as a product range. By the time Guy Debord was assembling his analysis in the cafés of post-war Paris — drinking heavily, watching the television sets proliferate in the windows of appliance shops like so many eyes that never blink — the spectacle had achieved something the salon's most paranoid nights had dreamed of and feared: it had become <em>total</em>. It had consumed not just public space but private feeling. Not just the political but the erotic. Not just the commodity but the dream of the commodity, the longing for the life that could be lived if only one possessed the right objects.</p>
 
-  <p class="body-text">Practice begins in noticing: Davies is pointing at the same thing Reich pointed at in his clinical work with character structure, but arriving from a different direction. For Reich, the practitioner&rsquo;s primary task was to read the body&rsquo;s armour &mdash; the chronic muscular contractions, the breath held at the diaphragm, the shoulders raised against what the person could not afford to feel &mdash; because the armour <em>was</em> the information. The blocked orgone charge expressed itself structurally, in the shape the body had taken to contain what it could not process. Davies&rsquo;s practitioner is learning to notice the organisational equivalent: the charged atmosphere, the relational stiffness, the conversational patterns that are the group&rsquo;s armour made visible. Both begin in the same discipline: attending to what is already present before the analytical framework has organised it away.</p>
+  <div class="def-box" data-term="Core Concept · The Spectacle · Debord 1967">
+    <h3>The Domination of Life by Its Own Image</h3>
+    <p>The spectacle is not, Debord insists with the patience of a surgeon making the first incision, simply a collection of images. It is <em>the domination of a social interaction mediated by images</em> — the replacement of direct human encounter with the image of encounter, of experience with its documentation, of desire with desire's silhouette.</p>
+    <p>In the society of the spectacle, all authentic social life has been replaced by its representation. The image of the beach holiday replaces the experience of the sea. The image of a romantic dinner replaces the experience of another person's irreducible consciousness. We live not in the world but in the world's picture of itself — a picture that is owned, from which profit is extracted, and which becomes more total the more we consume it.</p>
+    <p>The spectacle, Debord writes, is <em>not the domination of the world by images but the domination of a social relation between people mediated by images</em>. The enemy is not vision. The enemy is the substitution of the image of relation for relation itself.</p>
+    <span class="def-sub">Society of the Spectacle · 1967 · the founding diagnosis</span>
+  </div>
+
+  <p>The <em>Society of the Spectacle</em> is, among other things, a book of <strong>monstrous clarity</strong> — which is to say, it is a book that shows you something so obvious that the showing of it feels like violence. What we live, Debord says with the precision of a surgeon making the first incision, is not life. It is the image of life. And the image is owned. And we are its faithful consumers.</p>
+
+  <!-- ✦ CALLIGRAPHY VI ✦ -->
+  <div class="calli-banner">
+    <div class="calli-chars vertical">名可名<br>非常名</div>
+    <div class="calli-text">
+      <span class="calli-source">Laozi · Tao Te Ching · Chapter I · c. 400 BCE</span>
+      <p class="calli-original">名可名，非常名。</p>
+      <p class="calli-translation">The name that can be named is not the eternal name. Debord's spectacle is the society that has mistaken its names for its things — its images for its experiences, its representations for its life. What can be shown is not what is. What can be owned was never the thing itself.</p>
+      <span class="calli-attr">老子 · 道德經 · 第一章 — Tao Te Ching, Chapter I</span>
+    </div>
+  </div>
+
+  <p>Against the spectacle's totalising management of consciousness, the Situationist International — founded in Alba, Italy, in the summer of 1957 — proposed a comprehensive arsenal of counter-practices. But the earliest of their conceptual weapons predates the SI itself. In 1953, a nineteen-year-old French philosopher of Russian origin named Ivan Chtcheglov, writing under the pseudonym Gilles Ivain, produced what would become the founding poetic document of the entire movement: the <em>Formulary for a New Urbanism</em>.</p>
+
+  <div class="def-box" data-term="Founding Text · Formulary for a New Urbanism · 1953">
+    <h3>Ivan Chtcheglov (Gilles Ivain) — Age Nineteen</h3>
+    <p><em>We are bored in the city, there is no more Temple of the Sun</em>, it begins — and in that opening sentence the entire Situationist programme is already implicit. Boredom is not laziness; it is the symptom of consciousness imprisoned by its own environment. Chtcheglov imagined a city organised not around commerce and rationality but around <em>the playful desire for the total creation of life</em>. Its architecture would be a means of modifying present conceptions of time and space — a means of knowledge and a means of action.</p>
+    <p>He envisaged a city of quarters, each with its own distinct psychic climate: the Sinister Quarter, the Happy Quarter, the Noble and Tragic Quarter. The city as a collection of atmospheres through which one could move according to the climate of one's desire. By proposing literary and artistic works as blueprints for new spatial experience, Chtcheglov anticipated the later theory of détournement. He was writing in what would become a psychiatric clinic at nineteen. The ideas survived him by decades.</p>
+    <span class="def-sub">Written 1953 · Published 1958 in Internationale Situationniste No. 1</span>
+  </div>
+
+  <p>Against this: the <em>dérive</em>. Against this: <em>détournement</em>. Against this: the constructed situation, which is the grandchild of the salon and the child of the cabaret, now wearing camouflage, operating in conditions of occupation.</p>
+
+  <!-- ✦ CALLIGRAPHY VII ✦ -->
+  <div class="calli-centre">
+    <span class="calli-chars">行萬里路<br>勝讀萬卷書</span>
+    <div class="calli-text">
+      <span class="calli-source">Chinese Proverb · attributed to Liu Xiang · Han Dynasty</span>
+      <p class="calli-translation">Walking ten thousand miles is worth more than reading ten thousand books. The dérive is not aimlessness — it is the oldest form of learning, the body writing its understanding directly onto the city, the city writing itself directly onto the body. The Situationists had not invented something new. They had remembered something ancient.</p>
+      <span class="calli-attr">劉向 — Walking surpasses reading</span>
+    </div>
+  </div>
+
+  <div class="def-box" data-term="Core Practice · Psychogeography &amp; the Dérive">
+    <h3>A Science of the Felt City</h3>
+    <p>Psychogeography was defined by Debord in 1955 as <em>the study of the precise laws and specific effects of the geographical environment, consciously organised or not, on the emotions and behaviour of individuals</em>. The city is not neutral infrastructure. It is a designed system for the production of a particular kind of consciousness — docile, consuming, oriented towards spectacle.</p>
+    <p>The city has, Debord observed, <em>psychogeographical contours, with constant currents, fixed points, and vortexes that strongly discourage entry into or exit from certain zones</em>. The dérive — a technique of rapid passage through varied ambiences — maps these contours from the inside, using the body as an instrument of measurement. Debord and Jorn's <em>Naked City</em> (1957) cut up a standard map of Paris and rearranged its pieces according to psychogeographic connections: chunks of Paris floating freely, linked only by arrows indicating currents of feeling, desire, and psychic gravity. It is a map of the city as a mind in the process of thinking itself.</p>
+    <p>In a dérive one or more persons drop their usual relations, their work and leisure activities, and all their ordinary motives for movement and action, and let themselves be drawn instead by the attractions of the terrain and the encounters they find there. The drift follows consistent patterns because the city's unconscious is stable.</p>
+    <span class="def-sub">Defined 1955 · Theory of the Dérive published 1958 · The Naked City 1957</span>
+  </div>
+
+  <p>The dérive — the drift, the unplanned navigation of urban space by the pull of its psychogeographic currents — is Donne's <em>Extasie</em> applied to the city. Two bodies, or several, moving through a landscape they refuse to read according to the city's own instructions, discovering instead that the city has an unconscious, that the street grid is a kind of repression, that the alleyway behind the market says something the boulevard will never admit. <em>You let the city feel its way through you, rather than feeling your way through the city.</em> This is not a metaphor. This is a method.</p>
+
+  <div class="def-box" data-term="Core Practice · Détournement">
+    <h3>Hijacking the Spectacle's Own Weapons</h3>
+    <p>Détournement — the reuse of pre-existing cultural material in new configurations that radically shift their meaning — was defined by Debord and Gil Wolman in their 1956 <em>User's Guide to Détournement</em> as a method for producing revolutionary significance through the subversion of the spectacle's own imagery and language.</p>
+    <p>Asger Jorn's <em>Modifications</em> series (1958–9) provides the clearest visual example: paintings purchased at flea markets, their surfaces enriched with graffiti-like doodles and bizarre imagery, their original meanings dissolved and replaced. Jorn was performing a precise critical act — demonstrating that no cultural object is neutral, that all imagery is already ideological, and that the appropriation and subversion of that imagery is therefore not theft but diagnosis.</p>
+    <p>By the time of May 1968, détournement had taken to the streets. The graffiti appearing across Paris were instances of détournement at urban scale, turning the city's own surfaces into counter-spectacle, using the walls of the institutions to announce their own illegitimacy. As historian Sadie Plant wrote, graffiti <em>epitomised the avant-garde dream of art realised in the practice of everyday life</em>.</p>
+    <span class="def-sub">Defined 1956 · The streets of Paris · May 1968</span>
+  </div>
+
+  <p>Raoul Vaneigem, Debord's great partner and eventual antagonist within the SI, came at the same problem from the direction of the body rather than the system. Where Debord was cool, structural, Marxist in his methodology, Vaneigem was incandescent, lyrical, Dionysian. His <em>Revolution of Everyday Life</em>, also published in 1967, described what the spectacle felt like from the inside — felt in the nerves and the gut. <em>People who talk about revolution and class struggle without referring explicitly to everyday life, without understanding what is subversive about love and what is positive in the refusal of constraints</em>, he wrote, <em>such people have a corpse in their mouth.</em> This is Donne's argument stated as a political ultimatum. The body is always the argument. The flesh is always the site. A revolution that does not know what it feels like to be alive is a revolution that has already failed.</p>
+
+  <!-- ✦ CALLIGRAPHY VIII ✦ -->
+  <div class="calli-inline">
+    <div class="calli-chars solid">欲速則不達</div>
+    <div class="calli-text">
+      <span class="calli-source">Confucius · The Analects · XIII:17 · c. 479 BCE</span>
+      <p class="calli-translation">Desire speed and you will not arrive. The revolution of everyday life cannot be hurried. The dérive cannot be scheduled. The situation cannot be forced. The frame must be arranged with the patience of the salonnière — and then released, absolutely, into the hands of what it makes possible.</p>
+      <span class="calli-attr">論語 · 子路 — The Analects, Chapter XIII</span>
+    </div>
+  </div>
+
+  <div class="inset" data-label="The Society of the Spectacle · Debord · 1967">
+    <p>All that was once directly lived has become mere representation. The spectacle is not a collection of images; rather, it is a social relationship between people that is mediated by images.</p>
+    <p>The spectacle subjugates living men and women to itself to the extent that the economy has totally subjugated them. It is no more than the economy developing for itself. It is the true reflection of the production of things, and the false objectification of the producers.</p>
+  </div>
+
+  <div class="graffiti-strip">
+    <p><strong>Sous les pavés, la plage —</strong><br>
+    Under the paving stones, the beach.<br>
+    When the students tore up the streets of Paris in May 1968, they found the paving stones had been laid on sand. The beach was always there. The spectacle had simply built a road on top of it.<br>
+    <em>The situation had been constructed. The frame had dissolved. For six weeks something genuinely alive moved through the city without a map.</em></p>
+    <span class="gs-attr">Paris · May 1968 · The walls have the word · L'imagination au pouvoir</span>
+  </div>
+
+  <!-- ✦ CALLIGRAPHY IX ✦ -->
+  <div class="calli-banner">
+    <div class="calli-chars vertical">不破不立<br>破而後立</div>
+    <div class="calli-text">
+      <span class="calli-source">Classical Chinese Maxim · after classical tradition</span>
+      <p class="calli-original">不破不立，破而後立。</p>
+      <p class="calli-translation">Without destruction there is no construction; through destruction comes construction. Under the paving stones, the beach. The students who tore up the Paris streets in May 1968 were practising one of the oldest truths in the Chinese philosophical tradition: that the clearing of ground is not vandalism but preparation — the negative as the very condition of the new.</p>
+      <span class="calli-attr">不破不立 — Without breaking, no building</span>
+    </div>
+  </div>
+
+  <div class="def-box" data-term="Core Concept · The Constructed Situation">
+    <h3>The Primary Weapon Against the Spectacle</h3>
+    <p>The construction of situations — defined in Debord's 1957 <em>Report on the Construction of Situations</em> as <em>moments of life deliberately constructed for the purpose of reawakening and pursuing authentic desires, experiencing the feeling of life and adventure, and the liberation of everyday life</em> — was the SI's central concept and the one that gives the movement its name.</p>
+    <p>A situation is not a performance, because it does not distinguish between performers and audience. It is not a happening, because it is not aleatory — it is deliberately constructed. It is not a protest, because it does not make a demand on existing power. A situation is a zone of temporarily intensified life, engineered by someone who then removes themselves from the engineering, leaving others inside an experience that feels genuine because it is genuine — because the construction has disappeared into what it has constructed.</p>
+    <p>The situation is the Enlightenment salon translated into the grammar of revolutionary theory. It is Madame Geoffrin in a leather jacket, briefing her co-conspirators not on which guest to seat beside which philosopher, but on how to intervene in the material organisation of daily life so that the people living it might briefly, shockingly, remember that they are doing so.</p>
+    <span class="def-sub">Defined 1957 · The central concept · The inheritance of all that came before</span>
+  </div>
+
+  <p>Constant Nieuwenhuys spent two decades designing <em>New Babylon</em>: a city for the post-spectacle world, a vast, mobile, continuously reconfigurable covered network in which the entire built environment would be organised around creative play, drift, and the construction of situations. <em>We envisage covered cities in which the layout of roads and separate buildings will be replaced by a continuous spatial construction elevated above the ground, including clusters of dwellings as well as public spaces.</em> New Babylon was never built. It exists only in drawings, models, and texts of extraordinary visionary precision. It is not a failure of architecture. It is a success of imagination — demonstrating that the existing arrangement of the city is not necessary but chosen, and can therefore be unchosen.</p>
+</section>
+
+<blockquote class="pq">
+  <p>The dérive is the soul in the body of the city — drifting without destination through the chambers of what a civilisation has refused to think about itself, following the pull of what it most desires and has most systematically tried to pave over.</p>
+  <cite>After Debord · After Donne · After the rain · After the paving stones are lifted</cite>
+</blockquote>
+
+<hr class="sb">
+
+<!-- ══════════════════════════════════════
+     SECTION IV — THE TOPOLOGY
+══════════════════════════════════════ -->
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-n">IV</div>
+    <div class="sec-tb">
+      <span class="sec-s">The Unifying Topology — The Frame That Dissolves Itself</span>
+      <h2>On the Shape That Recurs Across Three Centuries with the Insistence of a Physical Law</h2>
+    </div>
+  </div>
+
+  <p class="dc">We arrive now at the structural argument. Beneath the historical particularities — the powdered wigs and the shadow puppets and the détourned comic strips — beneath Madame Geoffrin's precisely calibrated Tuesday arrangements and Salis's magnificent impudence and Debord's icy revolutionary mathematics — there lies a single recurring topology, a shape that repeats across three centuries with the insistence of an obsession. Call it the <strong>self-dissolving frame</strong>.</p>
+
+  <p>The salon, the cabaret, and the constructed situation are each, in their distinct idioms, a frame built with the explicit intention of concealing its own frameness. The salonnière designs a space that feels like pure sociality; the cabaret impresario constructs a chaos that feels like pure spontaneity; the Situationist engineer arranges a drift that feels like pure accident. In each case, enormous deliberate labour goes into the production of an experience that appears to require no labour at all. The effort is expended precisely so that it will not be visible. The frame achieves its highest purpose when it disappears entirely into what it frames.</p>
+
+  <p>This is not trickery — or rather, it is the highest form of trickery: the kind that serves the tricked. What all three traditions share is a deep suspicion of managed consciousness, a belief that authentic encounter — authentic thought, authentic feeling, authentic political awakening — cannot be commanded, only <em>invited</em>. The frame creates conditions of possibility. What happens within those conditions remains stubbornly, beautifully, frustratingly free.</p>
+
+  <!-- ✦ CALLIGRAPHY X ✦ -->
+  <div class="calli-centre">
+    <span class="calli-chars">曲則全<br>枉則直</span>
+    <div class="calli-text">
+      <span class="calli-source">Laozi · Tao Te Ching · Chapter XXII · c. 400 BCE</span>
+      <p class="calli-translation">Yield and overcome; bend and be straight. The frame that conceals itself is not weakness but the deepest form of structural intelligence. The salonnière who disappeared into her own arrangement, the Situationist who vanished from the situation they had constructed — both were practising the oldest Chinese wisdom about power: that the most effective force is the one that appears to be no force at all.</p>
+      <span class="calli-attr">老子 · 道德經 · 第二十二章</span>
+    </div>
+  </div>
+
+  <p>Vaneigem had a formulation for this that cut to the bone: <em>to desire a different life is already that life in the making</em>. The desire precedes and produces the reality. The salonnière who arranged the room was already, in that arrangement, living in a world where philosophy happened in rooms rather than academies. Salis, constructing his space on the Boulevard de Rochechouart, was already inhabiting the world he was making. Debord, mapping the psychogeography of Paris on foot, was already moving through the post-spectacular city. In each case, the frame is not preparation for life. It is a species of life itself — the life that is possible when the frame is properly, impossibly, perfectly invisible.</p>
+
+  <p>Notice the deep familiarity of this grammar. The Situationist is simply the salonnière after Auschwitz, after the Bomb, after the television. She is still arranging the room. She is still calibrating the conditions. But now the room is the city, and the arrangement is an act of war against managed consciousness.</p>
+</section>
+
+<!-- ══════════════════════════════════════
+     SECTION V — THESES
+══════════════════════════════════════ -->
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-n">V</div>
+    <div class="sec-tb">
+      <span class="sec-s">Theses on the Constructed Moment</span>
+      <h2>Nine Propositions Toward a Theory of the Living Frame, the Burning Room, &amp; the Hunger That Does Not Die</h2>
+    </div>
+  </div>
+
+  <div class="manifesto">
+    <div class="thesis">
+      <div class="th-num">I</div>
+      <div class="th-body">
+        <h3>Consciousness is social or it is nothing</h3>
+        <p>The Cartesian cogito is the loneliest proposition in the history of philosophy, and the most dishonest. I think, therefore I am — but think what, and in which language, and borrowed from which interlocutor whose objection you could not immediately answer? Every idea has a room it was born in, and the room is full of other people. The salon gave this fact its institutional form. The cabaret gave it its emotional form. The constructed situation gave it its political form. All three were saying the same thing: to become conscious at the highest pitch, you need the full resistance of another consciousness present in the same room, leaning forward, making you say it more truly than you just did.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">II</div>
+      <div class="th-body">
+        <h3>The frame must pretend it is not there</h3>
+        <p>The salonnière, the cabaret impresario, the Situationist engineer: all three understand that managed consciousness resists management as the body resists surgery — by healing around the intrusion, making it part of the normal. You cannot tell people they are about to be liberated. You cannot stage authenticity without destroying it in the staging. You can only arrange the conditions — the wine, the light, the bodies, the sequence of events — and then absent yourself from the result with such thoroughness that no fingerprint remains. The best direction is the direction that leaves no trace of its directing. Debord called this the construction of situations. Geoffrin called it Thursday evening. The principle is identical.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">III</div>
+      <div class="th-body">
+        <h3>The body is always the argument</h3>
+        <p>Donne understood this with anatomical precision across every poem he wrote. The soul conducts its most profound business through the flesh — through the eye-beams twisting in The Extasie, through the touching hands, through the breath that crosses from one body to another in a crowded room. Vaneigem made it a political demand: people who talk about revolution without understanding what is subversive about love have a corpse in their mouth. Any theory of culture that forgets the body is a theory of ghosts. The salon worked because people were physically present in it. The cabaret worked because the smoke got into your clothes. The dérive worked because your feet hurt by midnight, and the pain was information about where the city had been taking you without your knowledge.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">IV</div>
+      <div class="th-body">
+        <h3>Every genuine situation is a temporary heresy</h3>
+        <p>The lovers in Donne's Canonization have placed their private love above the entire apparatus of the social world, and dared the world to object. Every salon, every cabaret performance, every constructed situation performs the same heresy at the level of collective consciousness. It declares: this, here, now, between us — this is more real than the world that owns the definition of the real. The world will eventually reassert itself. It will wait until the heresy has stopped moving and then frame it as heritage, as tourism, as a bar called Le Chat Noir in a neighbourhood that has since been gentrified beyond recognition. But for the duration of the situation, the heresy holds. And the heresy is true.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">V</div>
+      <div class="th-body">
+        <h3>Détournement is love with its back against the wall</h3>
+        <p>To take the spectacle's own images and turn them against it — to make an advertisement confess the violence it is selling as comfort, to make a propaganda poster reveal the desire it is redirecting into compliance — is not merely a political tactic. It requires a love-like ferocity of attention: you must look at the thing with a sustained, almost unbearable intensity in order to see what it is concealing from itself. Détournement is close reading as sabotage. It is the Encyclopédie's critical method applied to the world the Encyclopédie helped create. Jorn buying kitsch paintings at flea markets and enriching them with his own imagery was not vandalism. It was diagnosis. It was Donne's conceit translated into art theory: use the institution's own language to reveal what the institution cannot say about itself.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">VI</div>
+      <div class="th-body">
+        <h3>The city is a psyche with an address</h3>
+        <p>Psychogeography treats the city as an unconscious — a vast, layered, impacted record of everything a civilisation has desired, feared, repressed, and built monuments to suppress more completely. The boulevards Haussmann drove through Paris to allow troops to suppress future insurrections were not just urban planning: they were arguments about whose consciousness deserved to move freely and whose wandering should be made impossible. The dérive is the refusal of these arguments conducted in the body, in real time, on foot. It is psychoanalysis without a couch — the city's repressed geography made legible through the movements of someone who has agreed, for an afternoon, not to know where they are going.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">VII</div>
+      <div class="th-body">
+        <h3>Interdisciplinarity is a political act</h3>
+        <p>When Buffon the naturalist sat next to Marmontel the novelist next to the Abbé Morellet the economist in Madame Necker's salon, what crossed between them was not merely information but cognitive style — whole ways of organising experience, whole systems of attention and evidence. The discipline is also a wall. Breaking it — as the salon did socially, as the cabaret did aesthetically, as the Situationists did theoretically — is not mere pluralism. It is the refusal to allow any single system to manage the totality of consciousness. The work of art of the future will be the construction of a passionate life — and passionate life requires tools that no single discipline can supply.</p>
+      </div>
+    </div>
+    <div class="thesis">
+      <div class="th-num">VIII</div>
+      <div class="th-body">
+        <h3>The hunger does not die</h3>
+        <p>Never before, Vaneigem wrote, has a civilisation reached such a degree of contempt for life; never before has a generation drowned in mortification felt such a rage to live. This was true in 1967. It is true now. The spectacle achieves new degrees of totality in each decade — every surface a screen, every moment potential content, desire itself productised. And in each decade the hunger for something genuinely, stubbornly, illegibly alive intensifies in proportion. The same people consumed in the mechanised slaughterhouses of managed consciousness are also, as Vaneigem insists, arguing, singing, dancing, making love, and inventing a new poetry. These activities are not in contradiction. They are the same activity conducted in different registers.</p>
+      </div>
+    </div>
+
+    <!-- ✦ CALLIGRAPHY XI ✦ -->
+    <div class="calli-inline" style="margin: 40px 0;">
+      <div class="calli-chars solid">野火燒不盡<br>春風吹又生</div>
+      <div class="calli-text">
+        <span class="calli-source">Bai Juyi · Farewell to Ancient Grass at Departure · 772–846 CE</span>
+        <p class="calli-translation">The wildfire cannot burn it all away; the spring wind blows and it grows again. The hunger is the grass. The spectacle is the fire — total, consuming, apparently victorious. And yet, and yet. When Vaneigem writes that to desire a different life is already that life in the making, he is writing the same poem that Bai Juyi wrote in the Tang Dynasty. The living force renews itself. It has always renewed itself. This is not consolation. It is biological and historical fact.</p>
+        <span class="calli-attr">白居易 · 賦得古原草送別 — Farewell at Ancient Grassland</span>
+      </div>
+    </div>
+
+    <div class="thesis">
+      <div class="th-num">IX</div>
+      <div class="th-body">
+        <h3>To be re-absorbed is not to have failed</h3>
+        <p>The salon became the Academy. The Chat Noir became tourism. Situationism became graphic design, advertising strategy, the aesthetic of every brand that wishes to appear transgressive while selling a subscription. Even détournement was détourned. This is not defeat. It is the only form of success available to any genuinely subversive project. The form is consumed. The hunger persists. The hunger is the point — and the hunger is, in Vaneigem's extraordinary formulation, already the new life in the making. History is not a series of failures interrupted by occasional victories. It is a single long desire, wearing different clothes, finding new rooms, lighting new candles, arranging new chairs, and beginning again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="rule-o"><span class="rule-g">✦ VI ✦</span></div>
+
+<!-- ══════════════════════════════════════
+     SECTION VI — THE STORM / CODA
+══════════════════════════════════════ -->
+<section class="section">
+  <div class="sec-hd">
+    <div class="sec-n">VI</div>
+    <div class="sec-tb">
+      <span class="sec-s">On What Persists After Everything Burns</span>
+      <h2>The Storm of the Unmanaged Moment, Its Terrible Necessity, &amp; What the Frame Cannot Survive</h2>
+    </div>
+  </div>
+
+  <p class="dc">It would be dishonest to end without acknowledging the fate of every self-dissolving frame: it is eventually, inevitably, re-absorbed. The salon became an institution, codified and stratified. The cabaret became an entertainment industry. Situationism became an aesthetic — its techniques stripped of their political intention and recycled as advertising strategy, as graphic design, as the very spectacular culture it had set itself against. Even détournement was détourned.</p>
+
+  <p>This is not failure. Or rather: it is the only form of success available to any genuinely subversive project. The frame that truly dissolves itself leaves no permanent structure — only the memory of what it felt like, for a moment, to be genuinely inside the unmanaged real. That memory propagates. That memory is itself a kind of situation, constructed in retrospect, drifting through time, seeking new conditions in which to reconstruct itself.</p>
+
+  <p>Here is what this inquiry has uncovered, having followed the smoke from the salonnière's candles through the absinthe fumes of Montmartre and into the diesel-and-television air of post-war Paris and out again into whatever we are in now: <em>the hunger does not die</em>. The hunger for the moment that is genuinely alive — uncurated, unpredicted, not yet made into content — this is the most persistent feature of the human animal, and all the technologies of managed consciousness have only intensified it, the way a dam intensifies the river it is built to hold.</p>
+
+  <p>Donne was writing about love, but Donne was always writing about this — about the moment in which two people (or twelve people, or a city's worth of people drifting through the same afternoon) discover that they are not alone inside their own experience, that the boundary between self and world is more permeable than the spectacle of individuality would have them believe. <em>She is all states, and all princes I</em> — the lover dissolves into the beloved and finds himself, paradoxically, more present than before. This is what the salon and the cabaret and the constructed situation were after, each in their different register of formality: the dissolving of the managed self back into the unmanaged real, from which it comes and to which, when the frame finally drops, it gratefully returns.</p>
+
+  <!-- ✦ CALLIGRAPHY XII ✦ -->
+  <div class="calli-banner">
+    <div class="calli-chars vertical">逝者如斯夫<br>不舍晝夜</div>
+    <div class="calli-text">
+      <span class="calli-source">Confucius · The Analects · IX:17 · c. 479 BCE</span>
+      <p class="calli-original">子在川上曰：逝者如斯夫！不舍晝夜。</p>
+      <p class="calli-translation">Standing by a river, Confucius said: It flows on like this, never ceasing, day or night. The salon, the cabaret, the constructed situation — they flow on. Each one consumed, replaced, forgotten, and then found again in a new form. The river does not mourn the water that has passed. It is the passing that is the river. The hunger that does not die is the current itself.</p>
+      <span class="calli-attr">論語 · 子罕 — The Analects, Chapter IX</span>
+    </div>
+  </div>
+
+  <p>We are surrounded, now, by the most sophisticated management apparatus in history. Every surface has become an interface; every moment has become a potential piece of content; the spectacle has achieved a degree of totality that would have seemed, even to Debord's rigorous paranoia, excessive. And yet: <strong>in every city, at this moment, someone is constructing a situation</strong>. Someone has arranged a room with terrible care. Someone has laid out the wine in a particular way, and invited twelve people who should not meet, and lit the light wrong on purpose, and placed the music just low enough that you have to lean in to hear the person next to you. Someone is drifting through the city following a feeling rather than a route. Someone is taking the spectacle's own images and writing truth across them in letters too large to ignore.</p>
+
+  <p>The history we have traced is not history. It is topology — the shape of a recurring necessity, wearing different clothes in different centuries, always arriving at the same act: a room, a fire, a gathering of people who have temporarily agreed to remember they are alive. The frame that teaches them this does so by dissolving, and in its dissolution leaves something that cannot be managed, commodified, or spectacularised — cannot be, at least, before it has done its work.</p>
+
+  <p>Before it has done its work, it is simply <em>a moment</em>. Improbable. Irreplaceable. On fire with its own insistence on being real.</p>
+</section>
+
+<!-- ✦ CALLIGRAPHY XIII — Grand Closing ✦ -->
+<div class="calli-centre" style="margin: 96px 0;">
+  <span class="calli-chars" style="font-size: clamp(4rem, 11vw, 9rem); letter-spacing: 0.15em;">天下皆知美之為美<br>斯惡已</span>
+  <div class="calli-text">
+    <span class="calli-source">Laozi · Tao Te Ching · Chapter II · c. 400 BCE</span>
+    <p class="calli-translation">When the world knows beauty as beauty, ugliness has already arisen. When it knows good as good, evil is already there. The moment the constructed situation is named — the moment the frame is seen — it has already been partially consumed. This is not tragedy. This is the metabolism of the real. The frame dissolves. The situation was. And that having-been is indestructible.</p>
+    <span class="calli-attr">老子 · 道德經 · 第二章 — Tao Te Ching, Chapter II</span>
+  </div>
 </div>
 
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION II -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">II</span>
-  <h2>The Author&rsquo;s Note: The Further Sense</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Many human beings are taught from an early age to recognise the five senses through which we encounter the world. We speak of sight, hearing, touch, taste, and smell. Some more recent developments in science add a sixth, proprioception, the body&rsquo;s awareness of itself in space. Yet within human life and interaction there is another capacity, rarely named yet constantly at work. We register the tone of a room before a word is spoken. We feel the distance or closeness of others without measuring it. We sense tension, openness, alignment, or withdrawal in ways that are immediate and difficult to explain. This is not inference. It is not analysis. It is a form of perception.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Author&rsquo;s Note, 2026</p>
-  </div>
-
-  <p class="body-text">What Davies is naming here is the perceptual register at which the toroidal electromagnetic field of the human body operates. The HeartMath Institute&rsquo;s research on the cardiac field established that the heart generates an electromagnetic field structured as a torus &mdash; a self-sustaining field that extends beyond the skin in all directions, carrying information about the body&rsquo;s internal state in a form detectable by others within proximity. This is not metaphor. The field is measurable. It carries what HeartMath researchers call <em>heart rhythm coherence</em> as information that other bodies register before any conscious processing has begun.</p>
-
-  <p class="body-text">When Davies says we register the tone of a room before a word is spoken, he is describing the body&rsquo;s reading of overlapping toroidal fields. Individual toroidal fields interact when people share space. The resulting configuration &mdash; amplified, dampened, or in complex interference &mdash; is the atmospheric quality that the practitioner&rsquo;s further sense reads. This is Davies&rsquo;s perceptual claim made energetically precise: the seventh sense is the somatic instrument through which the relational field&rsquo;s toroidal configuration becomes perceptible.</p>
-
-  <p class="body-text">Reich would have recognised this immediately. His concept of <em>orgone streaming</em> &mdash; the free flow of bioenergetic charge through an organism whose armour had been sufficiently dissolved &mdash; is the state in which the body becomes maximally sensitive to the energetic field of others. The de-armoured practitioner is the practitioner whose own field is sufficiently coherent and unobstructed to read what Davies calls the further sense. The chronic armour is not merely a psychological defence; it is also a perceptual screen, blocking the very instrument through which the atmospheric field can be most fully received.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">This book turns towards that capacity. It explores the possibility that human beings act as if they possess a further sense, one attuned to the atmosphere of interaction, through which social worlds are not only interpreted, but directly experienced.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Author&rsquo;s Note, 2026</p>
-  </div>
-
-  <p class="body-text">The phrase <em>directly experienced</em> carries the full weight of phenomenological tradition. Gestalt field theory, following Kurt Lewin&rsquo;s <em>Feldtheorie</em>, insists that the field is not background but ground: it constitutes what becomes figure, what recedes, and what cannot appear at all. The organism does not first exist and then encounter the field. The organism-in-its-field is the primary ontological unit.</p>
-
-  <p class="body-text">Davies&rsquo;s further sense is the organism&rsquo;s capacity to directly experience &mdash; not infer, not analyse &mdash; the gestalt field&rsquo;s current configuration. What Gestalt therapy names as the <em>contact boundary</em> &mdash; the living edge at which organism and environment continuously differentiate and connect &mdash; is the site of this direct experience. The practitioner who has developed the further sense is the practitioner whose contact boundary is sufficiently permeable and discriminating to register the field&rsquo;s quality without either closing down (armour) or being overwhelmed (merger). This is Gestalt&rsquo;s <em>mature contact</em>: the capacity to be genuinely touched by the field without being dissolved by it.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">What appears in the language of living systems as pattern, field, or emergence becomes, in human interaction, something that can be sensed. Atmosphere is the form in which these dynamics become perceptible.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Author&rsquo;s Note, 2026</p>
-  </div>
-
-  <p class="body-text">Pattern, field, and emergence are the three primary categories of complexity science. But these are <em>Level 1</em> descriptions: they describe the structure of what is happening from outside the encounter. The atmosphere is how these dynamics become perceptible <em>from inside</em>. The cardiac toroidal field of each person in a group creates, when fields overlap, a collective electromagnetic topology that has patterns, field properties, and exhibits emergence. And it is perceptible: somatically, proprioceptively, through the body&rsquo;s continuous reading of the energetic environment it inhabits.</p>
-
-  <p class="body-text">Reich&rsquo;s orgone theory, at its most defensible, was attempting to describe the biological basis of this same perceptibility. The practitioner&rsquo;s body, de-armoured and coherent, is the living equivalent: an instrument of maximum sensitivity to the field that Davies names atmosphere and Reich named orgone.</p>
+<!-- ══════════════════════════════════════
+     INCANTATION
+══════════════════════════════════════ -->
+<div class="incantation">
+  <p class="lg">the salon pours its wine into the dark</p>
+  <p>and Geoffrin arranges the chairs with infinite invisible care</p>
+  <p>and Voltaire leans across the table toward the one person in the room</p>
+  <p class="lb">whose objection he cannot immediately answer</p>
+  <p class="lg">the cabaret lights another candle from the last candle</p>
+  <p>and the zinc Napoleon crosses the zinc Alps</p>
+  <p>and no one knows whether they are applauding Napoleon</p>
+  <p class="lg">or zinc or the impossibility of history</p>
+  <p class="lb">or all three at once — which is the point</p>
+  <p class="lg">the city walks into itself without a map</p>
+  <p>following the pull of an alleyway the market had forgotten</p>
+  <p class="lb">that had been waiting</p>
+  <p class="lg">Sous les pavés, la plage —</p>
+  <p>under the managed surface the unmanaged real</p>
+  <p>under the spectacle the beach</p>
+  <p class="lb">always already there</p>
+  <p class="lg">and somewhere in the space between three people who met an hour ago</p>
+  <p>in a room someone has arranged with terrible invisible care</p>
+  <p>a situation is being constructed</p>
+  <p class="lg">that was never designed</p>
+  <p class="lb">that was always inevitable</p>
+  <p class="lg">that will be forgotten by morning</p>
+  <p>that will not stop</p>
+  <p class="lb">mattering</p>
+  <p class="lg">— for God's sake hold your tongue —</p>
+  <p class="lb">and let it burn</p>
 </div>
 
-<span class="ornament">&#10103;</span>
+<div class="rule-o"><span class="rule-g">✦ ✦ ✦</span></div>
 
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION III -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">III</span>
-  <h2>The Preface: Lineage, Learning, and the Inquiry That Is Its Own Practice</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">The atmosphere of interaction within which people interpret situations and respond to one another exerts a powerful influence on what actually unfolds. Decisions are shaped within it. Interpretations arise within it. Possibilities open or close within it. What happens cannot be understood fully without attending to the quality of this surrounding environment.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Preface, 2026</p>
+<!-- ══════════════════════════════════════
+     CODA
+══════════════════════════════════════ -->
+<div class="coda">
+  <div>
+    <h4>Primary Interlocutors</h4>
+    <p>John Donne, <em>Songs and Sonnets</em> (1633) · Guy Debord, <em>The Society of the Spectacle</em> (1967) · Guy Debord, <em>Report on the Construction of Situations</em> (1957) · Guy Debord, <em>Theory of the Dérive</em> (1958) · Guy Debord, <em>Introduction to a Critique of Urban Geography</em> (1955) · Raoul Vaneigem, <em>The Revolution of Everyday Life</em> (1967) · Ivan Chtcheglov [Gilles Ivain], <em>Formulary for a New Urbanism</em> (1953) · Asger Jorn, <em>Modifications</em> (1958–9) · Constant Nieuwenhuys, <em>New Babylon</em> (1959–74) · Internationale Situationniste Nos. 1–12 (1958–69) · Marie-Thérèse Rodet Geoffrin (1699–1777) · Julie de Lespinasse (1732–1776) · Madame de Staël (1766–1817) · Suzanne Necker (1739–1794) · Madame Récamier (1777–1849) · Rodolphe Salis &amp; Émile Goudeau, Le Chat Noir (1881–97) · Greil Marcus, <em>Lipstick Traces</em> (1989) · Henri Lefebvre, <em>Critique of Everyday Life</em> (1947) · Walter Benjamin, <em>The Arcades Project</em> (posth. 1982) · Dena Goodman, <em>The Republic of Letters</em> (1994) · Sadie Plant, <em>The Most Radical Gesture</em> (1992) · Simon Sadler, <em>The Situationist City</em> (1998)</p>
   </div>
-
-  <p class="body-text">This is a constitutive claim. The atmosphere is not a variable affecting a separately existing process; it is one of the conditions through which the process constitutes itself. Decisions are <em>shaped within</em> the atmosphere &mdash; not affected by it, shaped within it. This is the difference between a causal account and a field account. In Gestalt relational field theory, this is the distinction between <em>linear causation</em> (A affects B) and <em>field constitution</em> (A and B are figures arising within a ground that constitutes both). The implication for practice is significant: if the atmosphere is constitutive, then working on it is not peripheral to the organisation&rsquo;s work &mdash; it is structural to it. This is not soft skills work or culture management. It is, in the most literal sense, organisational physics.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Under the guidance of Professors Ralph D. Stacey, Douglas Griffin, and Patricia Shaw, the programme cultivated a perspective grounded in the ongoing relational processes through which human interaction unfolds. Within this orientation, organisational life is not understood primarily as something designed and then implemented. It is understood as something that emerges through participation. Patterns of coordination, meaning, and identity arise in the midst of interaction, not outside it. Strategy, leadership, and culture therefore appear not as fixed properties, but as evolving patterns produced through countless local exchanges among participants.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Preface, 2026</p>
+  <div>
+    <h4>On Method, Disposition &amp; the Self-Dissolving Form</h4>
+    <p>This paper takes seriously Debord's instruction that any genuine critique of the spectacle must refuse the spectacle's own modes of representation — the detached, the academic, the safely distanced voice that analyses its object without being marked by it. It has attempted therefore to be warm where the spectacle is cold, excessive where it is measured, embodied where it prefers abstraction, surreal where it demands the literal. It has tried to construct, in the space of a theoretical essay, something that functions like a situation: a frame designed to make the reader feel, however briefly, the full weight and fire of the argument in their actual body. Whether this has been achieved or merely performed is a question the reader's nervous system will answer better than any argument the text could make. The frame has done its work. It is now dissolving. What remains is yours.</p>
   </div>
-
-  <p class="body-text">Davies is here mapping his intellectual lineage. The Hertfordshire Complex Responsive Processes tradition &mdash; Stacey, Griffin, Shaw &mdash; was precisely the intellectual environment in which these sensibilities were cultivated. Strategy as an evolving pattern produced through countless local exchanges is the field account of strategy. Each local exchange is a micro-interaction of overlapping toroidal fields, generating its small charge of meaning, which accumulates across the system into the large-scale pattern that management discourse names strategy. The atmospheric practitioner who can read the quality of these micro-interactions has access to the organisation&rsquo;s strategic dynamics at their most generative level.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Learning to notice is therefore not a preliminary step that precedes the inquiry. It is the inquiry. It is a process of becoming increasingly sensitive to what is already present and already being sensed in interaction. It is a discipline that develops gradually through practice rather than through instruction alone.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Preface, 2026</p>
-  </div>
-
-  <p class="body-text">This claim radically repositions the practitioner&rsquo;s formation. If learning to notice <em>is</em> the inquiry &mdash; not preparation for it but the thing itself &mdash; then the practitioner&rsquo;s primary discipline is not theoretical mastery but perceptual cultivation. Reich&rsquo;s work on character armour was a theory of perceptual obstruction: the armour prevents the organism from noticing what it is actually experiencing. The armoured person does not simply fail to act on what they feel; they fail to <em>feel</em> what they feel. The therapeutic task was not primarily interpretive but perceptual: restoring the organism&rsquo;s capacity to notice its own somatic experience through the systematic work of dissolving chronic contractions, deepening the breath, allowing the charge to move rather than be held. Davies&rsquo;s noticing practice is the organisational equivalent of this.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Through such attention, the atmosphere of human systems becomes perceptible as something that is not only understood but directly sensed in the midst of participation.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Preface, 2026</p>
-  </div>
-
-  <p class="body-text">Directly sensed in the midst of participation: the atmosphere is sensed <em>in the midst</em> &mdash; not before, not after, not from a reflective distance, but in the act itself. This is the Gestalt concept of <em>present-centred awareness</em>: contact happening at the living boundary of organism and environment, not in retrospective reconstruction. The practitioner who can simultaneously be fully inside the encounter (participating) and fully attentive to the encounter&rsquo;s atmospheric quality (noticing) is doing what Gestalt field theory names as the <em>awareness continuum</em>. This is the Heraclitean practitioner: in the river, reading the river, being read by the river, all at once.</p>
 </div>
 
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION IV -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">IV</span>
-  <h2>The Overture: The Between</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Much of what shapes social experience does not arise solely from individuals, nor can it be fully accounted for by formal structures, plans, or roles. It emerges between people, within the ongoing flow of interaction. This &ldquo;between&rdquo; is easily overlooked precisely because it is so familiar. Conversations alter the way situations are perceived. A change in tone can reconfigure the meaning of what is being said. Shared attention can transform the character of a room without any formal decision being made. Collective emotion can give rise to moments of synchrony, alignment, or tension that cannot be attributed to the intentions of any single participant. Something is happening, and it is happening relationally, often before it can be clearly named.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Overture, 2026</p>
-  </div>
-
-  <p class="body-text">The <em>between</em> is Davies&rsquo;s most philosophically precise concept, and it maps directly onto what the toroidal field research makes physically visible. Between two people whose cardiac toroidal fields are in proximity, there is literally a zone of field overlap &mdash; a region of electromagnetic space that is constituted by both fields but identical to neither. This zone is not empty. When Davies says that collective emotion can give rise to moments of synchrony that cannot be attributed to any single participant, he is describing what happens when the overlapping toroidal fields of a group move into mutual coherence. The synchrony is a field event, not an individual one. It arises in the between because it is constituted there.</p>
-
-  <p class="body-text">Reich&rsquo;s orgone theory, translated into this framework, becomes a theory of the between: the orgone field is the energetic reality of the between, the medium through which organism-to-organism coupling occurs. The recognition that living systems are not energetically sealed &mdash; that the space between them is not neutral vacuum but charged medium &mdash; is the Reichian insight that the toroidal field research has begun to provide a measurable basis for.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">In everyday language, we already gesture toward these phenomena. We speak of the mood of a meeting, the climate of an organisation, or the energy of a gathering. These expressions acknowledge that something more than individual intention is at play. They point toward qualities that are experienced directly, often immediately, yet remain difficult to define with precision, and are frequently sensed before they are understood.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Overture, 2026</p>
-  </div>
-
-  <p class="body-text">The vocabulary of everyday life is the practitioner&rsquo;s first source of evidence. The language people reach for when they want to describe what they felt in a meeting &mdash; the energy was off, the atmosphere was toxic, the room felt charged &mdash; is not metaphorical slippage. It is pointing at something real that the analytical vocabulary of management theory has been trained to suppress. The Gestalt tradition has always insisted on this: the language of direct experience is data about the field&rsquo;s configuration, registered through the organism&rsquo;s perceptual system before conceptual processing has begun.</p>
-
-  <p class="body-text">This is also where Reich&rsquo;s clinical legacy is most practically useful. The concept of character armour as a group phenomenon &mdash; <em>social armour</em>, as some post-Reichian theorists have called it &mdash; describes exactly the organisational equivalent of the heavy meeting: the chronic contraction of a system&rsquo;s capacity to process and move its own charge. The organisation that can never quite say the thing that needs to be said has developed collective armour. And like individual armour, it was once adaptive and has become the obstacle to the very vitality it was meant to protect.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Atmosphere allows attention to settle on what surrounds experience and is encountered within it, without requiring it to be reduced to a single cause or component. It offers a way of speaking about environments that are formed through interaction and that, in turn, shape how interaction unfolds. Atmospheres carry emotional tone, cultural resonance, and patterns of expectation. They influence what becomes visible, what can be said, and what remains unsaid. They open certain possibilities while quietly closing others. Often, they are sensed before they are understood, and before they can be articulated in language.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Overture, 2026</p>
-  </div>
-
-  <p class="body-text"><em>What remains unsaid</em> is the most energetically charged dimension of the organisational atmosphere. In Reich&rsquo;s framework, what cannot be said &mdash; what is held, contracted, pressed down &mdash; is precisely where the blocked charge accumulates. The organisation&rsquo;s unsaid is not merely an information gap. It is a field phenomenon: the suppressed charge that distorts the relational field around it, generating the distinctive heaviness, the slight falseness of tone, the careful navigation around certain topics that experienced practitioners learn to read as signals of what the system is holding.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Social atmospheres emerge through the interplay of communication, culture, and shared attention. They are not imposed from outside, nor are they entirely within the control of any individual. They take shape through participation. The collaborative energy of a group working in alignment, the quiet ease of a conversation in which understanding flows, or the tension that gathers in situations of uncertainty or disagreement all point toward the presence of an atmosphere that is being formed in real time. To notice these dynamics is to begin to encounter social life differently, to register its movement as it unfolds.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Overture, 2026</p>
-  </div>
-
-  <p class="body-text">The atmosphere is <em>formed in real time</em>, not discovered or managed. The Gestalt cycle of experience &mdash; sensation, awareness, mobilisation of energy, action, contact, satisfaction, withdrawal &mdash; is a model of how the field is constituted and reconstituted through each interaction. When the cycle flows, the field is animated, alive, capable of genuine contact and genuine change. When the cycle is interrupted &mdash; when sensation is suppressed, when awareness is avoided, when energy is mobilised but action is blocked &mdash; the field accumulates unmetabolised charge, and the atmosphere becomes heavy with what has not been completed.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION V -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">V</span>
-  <h2>The Introduction: Sensed Before Understood</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Long before any conclusions are reached, something else has already formed within the room. A tone. A shared orientation. A subtle field of expectation begins to influence how participants listen, speak, and respond to one another. This is not something that simply arrives after interaction begins. It is present from the outset, taking shape through the smallest shifts in attention, posture, and response. A glance, a hesitation, the timing of a reply, the ease or strain in a voice. These do not simply accompany what is happening. They participate in it.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Introduction, 2026</p>
-  </div>
-
-  <p class="body-text">The smallest shifts in attention, posture, and response are toroidal field events. The HeartMath research has shown that changes in cardiac coherence are detectable at proximity by others whose nervous systems are sufficiently sensitised to register them. The glance, the hesitation, the ease or strain in a voice: these are simultaneously behavioural signals and energetic signals perceptible through the further sense Davies has named. A glance is a direction of cardiac field energy. A hesitation is a momentary interruption of energetic flow. The ease or strain in a voice reflects the degree of armour at the throat and chest &mdash; which Reich identified as one of the primary armour segments, the place where expression is either allowed or blocked.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Such phenomena are often noticed indirectly. We speak of the mood of the room, the tension in the air, or the sense that something has shifted. These everyday expressions point toward a phenomenon that is rarely examined in its own right: the formation of relational environments in which human interaction unfolds. At times, these environments appear almost immediately. One enters a conversation and senses openness, or guardedness, without needing to analyse it. At other times, they emerge gradually, forming through repeated exchanges until a particular quality of interaction becomes established. They may support collaboration, or they may constrain it. They may invite participation, or quietly inhibit it. In either case, they shape what becomes possible. What is striking is not simply that these environments exist, but that they are encountered directly. They are not first understood and then experienced. They are experienced, often before they can be clearly named.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Introduction, 2026</p>
-  </div>
-
-  <p class="body-text"><em>Experienced before they can be clearly named.</em> This sequence &mdash; experience before naming, sensing before understanding &mdash; is the foundational epistemological claim of the atmospheric account, and it is where the Reichian and Gestalt traditions converge most completely with Davies. For Reich, the armoured organism has inverted this sequence: it no longer experiences first and then names. It names first &mdash; fits experience into category &mdash; and in doing so prevents the direct somatic registration of what is actually present.</p>
-
-  <p class="body-text">Gestalt therapy&rsquo;s emphasis on <em>phenomenological inquiry</em> &mdash; attending to what is, bracketing what it means &mdash; is the method designed to restore this sequence. Not: what is this? But: what do I notice? The distinction is not pedantic. The first question reaches for a category. The second stays with direct experience long enough for the quality of the experience to reveal what the category would suppress.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION VI -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">VI</span>
-  <h2>Chapter 7: Behaviour Registers the Field</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Behaviour registers the field before it is conceptualised. Before people name the environment they are in, they respond to it. Behaviour thus becomes one of the first observable indicators of the relational conditions shaping human systems. It provides a surface through which deeper patterns can be glimpsed. What becomes visible in action reflects what is unfolding within the environment of interaction.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 7, 2026</p>
-  </div>
-
-  <p class="body-text">This claim has direct implications for how organisational practitioners read behaviour. The dominant management paradigm treats behaviour as intentional: people do what they do because they have decided to, and they can be redirected by changing their decisions. The atmospheric account reverses this: behaviour registers the field. People do what they do because the field configuration makes certain responses available and others not. The behaviour is a field reading, not a free choice.</p>
-
-  <p class="body-text">This is Reich&rsquo;s most enduring clinical insight, translated into organisational terms. The character type &mdash; the compulsive, the hysterical, the rigid &mdash; was not chosen. It was formed in response to the energetic field of early relational environments, and it is continuously reproduced in response to the energetic quality of current relational fields. The practitioner who can read behaviour as field registration &mdash; who can ask <em>what is the atmospheric quality that is producing this response?</em> rather than <em>why has this person decided to behave this way?</em> &mdash; has access to a much richer and more accurate understanding of what is actually happening in the system.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Behaviour is situated. It is shaped by conditions that extend beyond the individual. When this insight is brought into the context of human interaction, it begins to reveal more than simple stimulus-response relationships. Actions signal expectations. Responses indicate how those expectations are being met, resisted, or transformed. Through repeated interaction, individuals learn how to orient themselves within particular environments. They develop patterns of response that reflect the conditions in which they participate. In everyday life, these patterns are rarely analysed in formal terms, yet they are continuously interpreted. A change in tone, a shift in posture, a pause in speech, or an alteration in rhythm can indicate a change in the atmosphere of interaction. These signals are relational. They arise within a shared environment and contribute to its ongoing formation.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 7, 2026</p>
-  </div>
-
-  <p class="body-text">The signals are relational: this is the Gestalt field principle applied to the micro-events of interaction. A change in tone is not an individual event &mdash; it is a field event, arising in and from the relational field, contributing to the field&rsquo;s ongoing formation. The shift in posture is particularly significant in the energetic framework. Posture is, in Reich&rsquo;s somatic analysis, a direct expression of the character&rsquo;s armour configuration &mdash; the chronic muscular patterns through which the organism holds what it cannot afford to feel. When the atmosphere shifts, posture shifts: the body registers the atmospheric change before the mind has processed it.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION VII -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">VII</span>
-  <h2>Chapter 21: Collective Effervescence</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">At certain moments in social life, the energy of a gathering becomes unmistakable. It is felt before it is understood. Participants find themselves drawn into a shared rhythm of attention and response. Applause does not simply occur as isolated acts. It gathers, spreads, and becomes a single movement. Voices rise together in song, chant, or protest, not through coordination imposed from outside, but through a mutual attunement that seems to arise within the group itself. In such moments, something more than individual emotion is present. The atmosphere of the gathering becomes charged. It acquires a density that is felt as much as perceived. Individuals sense themselves participating in a field that exceeds their private experience, a field that shapes how they attend, how they respond, and how they act within the unfolding situation.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 21, 2026</p>
-  </div>
-
-  <p class="body-text">The atmosphere acquires <em>a density that is felt as much as perceived.</em> When the cardiac toroidal fields of a large group move into mutual coherence &mdash; when the collective field achieves what HeartMath researchers describe as <em>social coherence</em> &mdash; the electromagnetic field density in the shared space measurably increases. The felt density Davies describes is not phenomenological poetry. It is the somatic registration of a real change in the energetic configuration of the shared space.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">&Eacute;mile Durkheim observed that communal rituals frequently give rise to heightened states of shared emotional intensity. Participants become aware of themselves not only as individuals, but as members of a collective presence that emerges through their interaction. During such moments, the boundary between personal feeling and shared emotion becomes less distinct. What one person expresses is taken up by others, amplified, and returned in altered form. The emotional life of the group begins to circulate as a shared current. This current does not remain abstract. It is carried through bodies. Through gesture, voice, movement, and synchronisation, the group becomes a coordinated field of activity.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 21, 2026, summarising Durkheim 1915</p>
-  </div>
-
-  <p class="body-text"><em>The emotional life of the group begins to circulate as a shared current.</em> A current is not a metaphor for energy; it <em>is</em> energy &mdash; directional, carrier of information, capable of doing work. The Gestalt notion of <em>contact</em> &mdash; the living edge where organism and environment exchange &mdash; is the site at which this current flows most intensely. Genuine contact is energetically charged: it is the moment when the organism&rsquo;s field and the environmental field meet without armour, allowing the full exchange of which both are capable.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Participants observe one another continuously. Responses are adjusted in real time. A chant spreads. Applause travels in waves. Emotional expressions ripple outward, shaped by timing, proximity, and intensity. Through this, amplification occurs. Small signals become large effects. Individual contributions are taken up and extended. The collective field acquires momentum, drawing participants into its movement. Within this process, orientation shifts. Attention moves outward. Individuals become absorbed in the shared activity. Reflection may recede as participation deepens. The atmosphere itself becomes the medium through which experience is organised.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 21, 2026</p>
-  </div>
-
-  <p class="body-text"><em>The atmosphere itself becomes the medium through which experience is organised.</em> The atmosphere is not merely context. It is medium: the substance through which experience propagates, the carrier wave of collective meaning. In the toroidal field model, this is literal: the collective electromagnetic field is the medium through which the micro-signals of individual experience propagate and interact.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">The power of collective effervescence is not singular in its effect. It carries both generative and ambiguous possibilities. Such moments may strengthen bonds of solidarity. Yet the same dynamics may intensify division. Rapid circulation of emotion may amplify tension. Alignment within a group may sharpen boundaries with those outside it. Collective atmosphere transforms. It does not simply express what individuals bring into the gathering. It reshapes it. The relational field acquires a force that influences perception and action beyond individual intention.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 21, 2026</p>
-  </div>
-
-  <p class="body-text">This is Davies at his most important and most cautious: collective effervescence is not inherently positive. Reich understood this acutely. His analysis of fascism &mdash; in <em>The Mass Psychology of Fascism</em> &mdash; was precisely an account of how the organisational conditions of armoured society could produce collective effervescence in the service of destructive rather than generative ends. The crowd whose charge cannot flow through genuine contact finds its discharge in collective aggression. The practitioner working with collective energy bears this responsibility: the question is not only whether the charge is moving but what it is moving toward.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">In this way, the atmosphere travels. It moves through memory, conversation, and representation. The relational environment of the gathering becomes part of a wider social field, influencing perception and behaviour beyond its immediate context.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 21, 2026</p>
-  </div>
-
-  <p class="body-text">The atmosphere travels: this is the temporal dimension of the field account. The gathering ends, but the field it generated does not simply cease. It propagates &mdash; through the bodies of those who were present, through the conversations they have about what occurred, through the representations that carry something of the gathering&rsquo;s energetic quality into new contexts. Tiller&rsquo;s research on <em>conditioned space</em> &mdash; the finding that sustained positive intention in a space alters the space&rsquo;s measurable physical properties in ways that persist after the intention-holders have left &mdash; is the experimental correlate of Davies&rsquo;s insight.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION VIII -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">VIII</span>
-  <h2>Chapters 22 &amp; 23: Simmel&rsquo;s Spheres of Influence</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">The atmosphere of a place often becomes perceptible before any specific event draws attention to it. One steps across a threshold, and something is already there. A quiet library carries a shared expectation of stillness. Voices soften without instruction. Movement becomes measured. Attention gathers. In a crowded caf&eacute;, the opposite quality emerges. Sound layers upon sound. Conversation overlaps. The environment invites participation of a different kind. One leans into the movement rather than withdrawing from it. These adjustments occur with little deliberation. They are immediate. Even in unfamiliar settings, individuals orient themselves with remarkable speed. They sense whether the environment invites ease or reserve, openness, or caution. Behaviour aligns accordingly, not through explicit guidance, but through attunement to the qualities of the space.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 22, 2026</p>
-  </div>
-
-  <p class="body-text">One steps across a threshold, and something is already there. The accumulated toroidal field history of a space &mdash; the electromagnetic residue of the intentions, emotions, and relational configurations that have played out within it &mdash; constitutes what Davies here names the atmosphere of a place. This is Tiller&rsquo;s conditioned space at the perceptual level: the practitioner whose further sense is sufficiently developed enters a space and reads, through their own somatic response, the field history the space carries.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Georg Simmel observed that individuals do not enter situations as bounded, self-contained entities. Each person carries a presence that extends beyond their physical form, a presence sensed in interaction rather than contained within the individual. This presence is expressed through posture, gesture, tone, orientation, and attention. It is sensed by others, often immediately, before any word is spoken. Something is already communicated. A quality of approach or distance, ease or tension, receptivity or reserve begins to shape the interaction before it formally begins.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 22, 2026</p>
-  </div>
-
-  <p class="body-text">This is the toroidal field model in phenomenological dress. The cardiac toroidal field extends approximately 0.9 to 1.2 metres from the body under normal conditions and significantly further during states of strong emotional activation. The <em>presence</em> Davies and Simmel are naming is not a metaphor for social impact. It is the felt quality of an actual electromagnetic field whose configuration communicates the person&rsquo;s internal state before any voluntary signal has been given.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">When individuals share an environment, their spheres of influence overlap. They intersect. They combine. The space between participants becomes charged with expectation, interpretation, and tone. What emerges is not reducible to any one contribution. It is a relational field within which interaction unfolds. Participants respond not only to one another, but to the field itself. In this sense, the field is not given in advance. It is continuously formed through the presence and responsiveness of those within it.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 22, 2026</p>
-  </div>
-
-  <p class="body-text">Participants respond not only to one another, but to the field itself. This is the precise claim that distinguishes a field account from a dyadic account. In the field model, A and B both respond to the field that their interaction has generated &mdash; a field that has emergent properties neither A nor B produced alone. The therapeutic implication extended to organisations: change cannot always be produced by working with individuals or pairs. Sometimes the field itself must be worked with. The intervention that changes a group&rsquo;s atmosphere is not always an intervention with a person; sometimes it is an intervention with the field configuration: a spatial rearrangement, a silence held at a particular moment, a question that shifts the entire relational topology.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">A workshop may develop a quiet intensity, shaped by shared concentration. A familiar meeting place may carry a sense of ease, sustained through recognition and informal exchange. A formal environment may guide behaviour toward restraint and deliberation. These atmospheres do not arise instantly. They take form over time. Repeated greetings, gestures of acknowledgement, patterns of conversation, and shared experiences accumulate. Through this accumulation, the environment acquires a coherence that becomes recognisable to those who inhabit it. What was once emergent becomes expected.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 22, 2026</p>
-  </div>
-
-  <p class="body-text"><em>What was once emergent becomes expected.</em> This is both a description of how atmospheres stabilise and a warning about how they become rigid. The atmosphere that was once generative can become the organisation&rsquo;s collective armour: the pattern of interaction that was once a creative response to the environment becoming the chronic contraction that prevents genuinely new responses to changed conditions.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Each participant contributes to the atmosphere through their presence and response. At the same time, each is shaped by the presence and responses of others. Influence does not move in a single direction. It circulates. A gesture becomes meaningful through response. A tone develops through repetition. A pattern stabilises through reinforcement. Through these processes, the relational field acquires coherence. This coherence is not imposed. It emerges. The atmosphere reflects the interaction of many contributions, forming a pattern that cannot be reduced to any single intention.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 22, 2026</p>
-  </div>
-
-  <p class="body-text">Influence does not move in a single direction. It circulates. The toroidal field itself is a model of circulating influence: the field folds back through its own centre, each point in the torus both contributing to and being shaped by the field configuration it is part of. Applied to the relational field, this means that the practitioner is always both reading the atmosphere and generating it. There is no neutral observation.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Simmel&rsquo;s notion of spheres of influence draws attention to what is often overlooked. The space between. It is within this space that presence, perception, and response converge. It is here that atmosphere forms, not as an abstraction, but as a lived condition of interaction. To notice this is to recognise that human experience unfolds within relational fields. Places are not simply occupied. They are enacted. Their atmosphere reflects the ongoing interplay of those who inhabit them, shaped by histories of interaction and open to transformation.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 22, 2026</p>
-  </div>
-
-  <p class="body-text"><em>Places are not simply occupied. They are enacted.</em> The enacted atmosphere can be differently enacted. The field that has become armoured can be worked with. Because the atmosphere is continuously enacted through participation, it is continuously available for different enactment. Not instantly, not without effort, not without working with what the field is actually holding. But available.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION IX -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">IX</span>
-  <h2>Chapter 24: Conversational Realities</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Human beings do not encounter one another as isolated minds exchanging information. They meet within situations already alive. Tone is present before words. Expectation precedes articulation. Response begins to form even as a sentence unfolds. What is said enters into an environment that is already shaping how it will be heard. Meaning does not reside in words alone. It emerges in the movement between them. A remark offered lightly may give rise to laughter in one setting and unease in another. A question intended as curiosity may be received as challenge. The same phrase, carried into a different atmosphere, acquires a different significance. Language lives within relation.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 24, 2026</p>
-  </div>
-
-  <p class="body-text">Language lives within relation: this is the atmospheric account of linguistic meaning. The same words in a charged atmosphere and in an open one are not the same words. The field through which they travel shapes how they are received in ways that can be utterly opaque to the speaker. In Gestalt contact theory, this is the principle of <em>retrofletion</em>: when the field is such that genuine contact would be dangerous, the organism turns its communicative intent back on itself &mdash; says something indirect, qualifies the direct expression out of existence, or simply falls silent.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Conversation therefore unfolds as a living process. Participants adjust continuously, often without awareness. A pause invites continuation. A glance signals hesitation. A subtle shift in tone redirects the exchange. These micro-movements accumulate. They shape the unfolding. No single participant determines the course of the conversation. Direction arises through the interplay of contributions. Something begins to take form between those present, not owned by any one of them, yet shaped by all. Conversation becomes a shared field of activity. Within it, meaning is not transmitted. It is formed.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 24, 2026</p>
-  </div>
-
-  <p class="body-text">Meaning is not transmitted. It is formed. If meaning is formed &mdash; constituted in the relational field between participants &mdash; then the work of communication is to create the field conditions under which genuine formation can occur. Two people in a state of mutual field coherence &mdash; whose cardiac rhythms have begun to entrain, whose nervous systems are in co-regulation &mdash; are capable of forming meanings that two people in a state of mutual field disruption cannot access, regardless of the accuracy of their language.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">There are moments when this becomes especially visible. A conversation shifts direction without planning. A passing remark opens a new line of inquiry. Participants find themselves following a path none had anticipated. It can feel as though the conversation itself is thinking. This generative quality reflects the relational nature of dialogue. The interplay of perspectives creates conditions in which new understanding arises, shaped through responsiveness. Conversation becomes a site of emergence.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 24, 2026, summarising Shotter</p>
-  </div>
-
-  <p class="body-text">The conversation that is <em>thinking</em> &mdash; that generates understanding that none of its participants brought to it &mdash; is the conversational equivalent of collective effervescence: the field producing something beyond the sum of its contributors. Reich would have called this <em>orgastic potency</em> at the conversational scale &mdash; the capacity for the encounter to discharge its accumulated tension in a genuinely releasing, genuinely creative way. The conversation that never quite gets there, that circles and recirculates without achieving the generative moment, is the conversationally armoured encounter: charged but not able to move.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Hans-Georg Gadamer offers a way of understanding how such formation becomes possible. Each participant enters conversation with a horizon shaped by language, history, and experience. This horizon remains open. It orients attention, guiding what is noticed and how it is interpreted. Conversation brings these horizons into encounter. They meet, overlap, and respond to one another. Assumptions become visible. Interpretations shift. Gadamer describes this as a fusion of horizons. Understanding is not something possessed in advance. It happens. In time, attention shifts from what is said to the atmosphere within which it becomes possible to say it.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 24, 2026</p>
-  </div>
-
-  <p class="body-text">Attention shifts from <em>what is said</em> to <em>the atmosphere within which it becomes possible to say it.</em> This is the progression from content analysis to field analysis. In Gestalt terms, this is the move from figure to ground: from attending to what has emerged from the field to attending to the field itself. The practitioner who can make this move consistently has the most complete instrument available for understanding what is actually happening in an organisational encounter.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION X -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">X</span>
-  <h2>Chapters 27&ndash;29: Persisting, Shifting, Recognising</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">Atmosphere is rarely the immediate focus of attention. Participants tend to orient themselves toward what appears explicit: the content of discussion, the task at hand, the outcome to be achieved. These elements draw the eye because they can be named, measured, and evaluated. Yet within the unfolding of interaction, something else is always present: the atmosphere within which the situation is taking shape. It is this atmosphere that shapes how words are spoken, how they are received, and what possibilities appear available within the exchange.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 29, 2026</p>
-  </div>
-
-  <p class="body-text">What can be named, measured, and evaluated draws the eye: this is not merely cognitive preference but a field effect. The organisational atmosphere &mdash; particularly in armoured organisations &mdash; actively suppresses the attention directed toward it. The practitioner who can maintain attention on both the explicit content and the atmospheric ground &mdash; who can sustain what Gestalt calls <em>dual awareness</em> &mdash; is the practitioner doing the most complete form of organisational reading available.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Atmosphere persists. Traces of past encounters are carried into present response. Participants do not begin anew with each encounter. They bring prior experience into the present. Expectations, interpretations, and habits of response carry forward, shaping how new situations are approached. This gives the pattern of atmosphere a certain inertia. It does not shift immediately with circumstance. It evolves through the movement of interaction, and that movement is shaped by what has already been lived.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 28, 2026</p>
-  </div>
-
-  <p class="body-text">Atmosphere persists: this is the Reichian character insight at the social scale. The organisation, like the individual, carries its history in its somatic patterns. The persistence of atmosphere is also the foundation of its transformability. Because the atmosphere carries its history in somatic patterns, it can be worked with. The practitioner who can identify the historical pattern that is being carried forward in the current atmospheric configuration has identified the node of intervention.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Yet atmospheres are never fixed. New experiences introduce variation into interaction. A moment of challenge opens previously unexamined questions. A new participant introduces a different orientation. A shift in circumstance prompts reconsideration. At first, these signals appear small. They may pass without immediate recognition. Yet they enter into the unfolding interaction. They begin to influence response. Participants may notice a subtle change in tone. Conversations that once followed familiar paths become more exploratory. Expressions of uncertainty invite new forms of engagement. Gradually, the atmosphere begins to shift.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 28, 2026</p>
-  </div>
-
-  <p class="body-text">Phase transitions are typically preceded by a period of increased sensitivity to small perturbations: what complexity science calls <em>critical slowing down</em>. The atmosphere that is on the verge of shifting becomes, paradoxically, more volatile and more responsive to small signals precisely because its current configuration is losing stability. The practitioner who can read these early signals is operating at the temporal leading edge of atmospheric change.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Transformation rarely arrives as a single decisive moment. More often, it unfolds through a series of small adjustments. A question is asked differently. A response is offered with greater openness. A hesitation gives way to articulation. Each of these moments becomes part of the evolving pattern, altering its direction in ways that may only become visible over time. Through this sensitivity, reconfiguration becomes possible. Patterns that once dominated begin to recede. Others emerge. No single action determines the course of change. Each contribution becomes part of the ongoing pattern, influencing how others respond. What emerges is not imposed. It is formed within the relational process.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 28, 2026</p>
-  </div>
-
-  <p class="body-text">This is the therapeutic model of atmospheric work applied to organisational practice. Reich&rsquo;s clinical work with character was precisely this: the sustained, patient work of introducing small adjustments that gradually built toward the larger reorganisation. Not dramatic confrontation but the progressive loosening of the armour through work done at its softest edges.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Those who remain attentive to relational shifts often perceive change as it begins. They notice when tone alters, when openness expands or contracts, and when new possibilities begin to appear. This awareness does not grant certainty. It allows participation. To notice is to take part in the unfolding.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 28, 2026, citing Mead 1934</p>
-  </div>
-
-  <p class="body-text"><em>To notice is to take part in the unfolding.</em> To notice the atmospheric shift is to alter the atmospheric shift. The observer is a participant. Language, in the field account, is not merely representational. It is a field intervention: it alters the configuration of the relational field by making available, at the symbolic level, what was previously available only at the somatic level.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Across these pages, a series of movements has unfolded, each opening a different way of attending to the relational character of human life. Through participation, patterns form, stabilise, and shift. They gather gradually into configurations that acquire a coherence exceeding the individual contributions from which they arise. What comes into view across these movements is a common insight: human life unfolds within relational environments that are not external contexts surrounding action, but conditions generated through action itself. They shape perception, guide response, and influence the development of meaning within shared situations. Atmosphere comes into view as the medium through which social life is felt, interpreted, and lived.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 29, 2026</p>
-  </div>
-
-  <p class="body-text"><em>Atmosphere comes into view as the medium through which social life is felt, interpreted, and lived.</em> This is Davies&rsquo;s synthesising claim, and it positions atmosphere not as one variable among many but as the medium &mdash; the carrier substance &mdash; of organisational life itself. The field is not background; it is ground.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">To recognise atmosphere requires a shift in attention. What had been taken as background begins to come forward, and what once seemed incidental acquires significance. Attention moves away from isolated events and toward the patterns connecting them, away from individual actions taken separately and toward the relational field within which those actions take shape. This shift often begins in a deceptively simple way. One pauses. Entering a room, one begins to notice how interaction is already unfolding: the cadence of exchange, the quality of attention, the manner in which participants respond to one another.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 29, 2026</p>
-  </div>
-
-  <p class="body-text">One pauses. The pause is not peripheral to the practitioner&rsquo;s method &mdash; it is structural. The atmospheric field becomes perceptible when the practitioner pauses the habitual movement toward content and outcome and allows the peripheral, somatic, pre-linguistic signals to rise into awareness. Reich would have said: the pause is the moment in which the breath deepens, the armour loosens its grip, and the organism&rsquo;s natural sensitivity to its energetic environment is temporarily restored.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">With continued attention, perception begins to refine. Subtle signals register more clearly. A pause is no longer empty, but begins to carry meaning. Tone becomes differentiated. Timing becomes expressive. Response becomes revealing. These signals do not stand alone. They gather into patterns that extend across moments of interaction, acquiring significance through what precedes and follows them. A moment of hesitation may alter the direction of a discussion because of the responses it evokes. A gesture of acknowledgement may change the trajectory of what unfolds next. A shift in tone may indicate that the relational environment itself has changed, opening some possibilities while closing others.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 29, 2026</p>
-  </div>
-
-  <p class="body-text">With continued attention, perception begins to refine. This is the developmental account of the further sense: it is cultivated, not given. The practitioner who has spent twenty years attending to relational environments reads them differently from the practitioner in their first year &mdash; not because they have more theory but because their perceptual instrument has been progressively refined through sustained use.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Recognition begins to alter the quality of participation. Awareness creates a subtle but significant space within response, making it possible for individuals to sense the conditions within which their own responses arise. What might previously have been enacted automatically becomes available to variation. A question may be offered differently, a contribution timed with greater sensitivity, a moment of listening extended in a way that gently alters what becomes possible. To recognise atmosphere is therefore never a purely observational act. It changes the manner of participation itself.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 29, 2026</p>
-  </div>
-
-  <p class="body-text">What might previously have been enacted automatically becomes available to variation. This is the therapeutic claim at its most precise: awareness creates the conditions for choice where previously there was only automatic response. Applied organisationally: the group that has developed atmospheric awareness discovers that its habitual conversational patterns are not inevitable. They are enacted. And if they can be noticed, they can be varied.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">There is no outside position from which social life can be observed without participation. Organisations, communities, and gatherings begin to appear differently when seen in this way. They are no longer static arrangements or neutral settings within which activity occurs. They are living environments, continuously formed through interaction. Each presence contributes, and each response participates in shaping what becomes possible. Atmosphere is experienced collectively, yet it is formed through the ongoing engagement of those within it.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 29, 2026, citing Elias 1987</p>
-  </div>
-
-  <p class="body-text">There is no outside position. The practitioner is a field event: their presence, their cardiac toroidal field, their degree of coherence or anxiety, their quality of attention, all contribute to the atmospheric configuration of the space they have entered. They cannot be subtracted from their data. Rigour in atmospheric work is not the rigour of the controlled experiment. It is the rigour of sustained reflexivity &mdash; the continuous practice of noticing one&rsquo;s own contribution to the field one is reading.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION XI -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">XI</span>
-  <h2>Chapter 30: Chordic Navigation</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">For many of us, human life unfolds within environments in which we rarely pause to notice. Conversations begin and end. Meetings gather and disperse. Communities form around routines so familiar that they seem almost self-sustaining. Within these rhythms, relational environments are continually taking shape through the presence and responses of those who participate in them. It seems that most of the time, these environments remain unnoticed. Attention is often drawn toward tasks, decisions, and visible events. People concern themselves with what must be completed, what must be resolved, and what must be said. Yet beneath these immediate concerns, something else is always present. The atmosphere of the interaction itself.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 30, 2026</p>
-  </div>
-
-  <p class="body-text">The atmosphere is always present. The Reichian insight here is that the <em>failure to notice</em> is not neutral. The unnoticed atmosphere accumulates. The charge that is not read, not metabolised, not moved, persists &mdash; building in the organisation&rsquo;s collective somatic field, expressing itself in the increasing heaviness of the meetings, the chronic low-grade tension that everyone feels and no one names, the mounting difficulty of the conversations that matter most.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">The central invitation of this book has been simple. To notice. To notice that human systems are not merely collections of individuals, nor merely arrangements of institutions, roles, or procedures. They are living relational environments formed through countless interactions, each carrying traces of response, expectation, and interpretation. What first appears as a series of separate events gradually reveals itself as something more continuous. A field. A conversation becomes more than an exchange of views. It becomes an evolving pattern of response. A meeting reveals the subtle dynamics through which ideas gain support, encounter hesitation, or quietly lose momentum.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 30, 2026</p>
-  </div>
-
-  <p class="body-text">They are <em>living</em> relational environments. The word carries weight. Living: capable of growth and decay, of organisation and disorganisation, of responsiveness and, under certain conditions, of renewal. The organisation that has lost this living quality has lost something that cannot be restored by better procedures. It requires the conditions for genuine encounter to be re-established.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Two organisations may possess similar structures, similar resources, and similar formal aims, yet the lived atmosphere of interaction may differ profoundly. In one, people may feel able to raise concerns early, think together, and explore uncertainty. In another, the same concerns may remain unspoken until they become difficult to contain. The difference lies not only in policy. It lies in the relational environment through which policy is lived. Atmosphere influences how people perceive their shared world. It guides attention, shapes interpretation, and subtly orients the direction of collective action. A tense atmosphere makes some possibilities harder to imagine and others easier to anticipate. An atmosphere of trust widens the space within which uncertainty can be shared.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 30, 2026</p>
-  </div>
-
-  <p class="body-text">The same concerns remaining unspoken until they become difficult to contain: this is the precise phenomenology of organisational armour. The unspoken concern is not merely information withheld; it is charge held. And as Reich demonstrated, the held charge does not dissolve harmlessly. It becomes difficult to contain. The moment of disclosure, when it comes, often carries more force than the original concern warranted, precisely because it has accumulated the energy of all the times it was not said.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Atmosphere is therefore not an accessory to social life. It is one of the conditions through which social life becomes what it is.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 30, 2026</p>
-  </div>
-
-  <p class="body-text" style="font-style:italic; color: var(--plum-mid);">This is the sentence that most needs to stand on its own. Atmosphere is not an accessory. It is constitutive. Strategy is formed within an atmosphere. Leadership is exercised within an atmosphere. Culture is enacted as atmosphere. The organisation that attends to its atmosphere is attending to the conditions through which everything else it does becomes possible or impossible.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Human systems do not move through rigid plans or mechanical chains of cause and effect. Interaction unfolds through shifting constellations of relationship. Signals circulate through conversation, gesture, expectation, and interpretation. Participants adjust, often without fully realising it, to the movements of others within the shared environment. Over time, these adjustments begin to form patterns. These patterns resemble navigation more than control. It becomes possible to think of this as chordic navigation. In music, a chord arises as several notes sound together, creating a resonance that none could produce alone. Each note retains its character, yet together they generate a pattern that alters the tonal quality of the whole. A subtle shift in one note changes the resonance of everything that follows. Social life unfolds in much the same way. Individuals speak, respond, hesitate, and reinterpret one another&rsquo;s actions. Meanings circulate through the relational environment. Gradually, a pattern of resonance begins to emerge. The atmosphere shifts. Possibilities that once seemed distant begin to move within reach. Movement within human systems depends upon the capacity to sense emerging resonance more than upon instruction. Participants feel when a conversation is opening, when tension is building, when cooperation becomes possible, and when something new is beginning to take shape. They move through the evolving tonal qualities of the relational field, rather than along fixed coordinates. To live within social worlds is to participate in a continual act of chordic navigation.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Chapter 30 &mdash; Navigating the Atmosphere, 2026</p>
-  </div>
-
-  <p class="body-text">Chordic navigation: the metaphor integrates everything the atmospheric account has been building toward. The chord is the organisational equivalent of the toroidal field configuration &mdash; a pattern of resonance that none of the individual contributors could produce alone, that is more than the sum of its parts, and that changes when any element changes because all elements are in relation.</p>
-
-  <p class="body-text">The practitioner who is doing chordic navigation is working from the full energetic account: reading the field through the further sense, attending to the atmospheric quality of the relational environment, noticing when the chord is consonant and when it is dissonant, contributing through the quality of their own presence and attention to the resonance pattern that is emerging. They are not managing outcomes. They are navigating a field.</p>
-
-  <p class="body-text">Reich&rsquo;s armoured practitioner cannot do chordic navigation. They are, by the nature of their armour, isolated from the very field signals through which chordic navigation operates. The de-armoured practitioner &mdash; the one who has done the work of dissolving the defensive structures that filter the field&rsquo;s signals before they reach awareness &mdash; has access to the full frequency range through which the organisational field communicates.</p>
-</div>
-
-<span class="ornament">&#10103;</span>
-
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<!-- SECTION XII -->
-<!-- ═══════════════════════════════════════════════════════════════ -->
-<div class="section">
-  <span class="section-number">XII</span>
-  <h2>The Afterword and Final Coda</h2>
-
-  <div class="quote-block">
-    <p class="quote-text">There is nothing here that requires conclusion. The movements of this inquiry have not led to a final answer, nor have they offered a framework to be applied. Instead, they have invited a different way of attending to the world. If something has shifted, it will not appear as a sudden transformation. It will appear quietly. In a conversation that feels slightly different. In a meeting where the atmosphere becomes more noticeable. In a moment of hesitation that reveals something about the situation unfolding. What has been explored in these pages was never hidden. Relational environments are present in every interaction. To recognise them is not to gain control. It is to participate with greater attentiveness. Atmospheres arise between people. They are shared, shaped, and sustained through participation. Each person contributes, whether intentionally or not, to the environments they inhabit.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Afterword, 2026</p>
-  </div>
-
-  <p class="body-text">To recognise them is not to gain control. It is to participate with greater attentiveness. This is the decisive final distinction between the atmospheric account and the management paradigm. Management seeks control. Atmospheric work seeks attentiveness. Not because attentiveness is less ambitious &mdash; in fact it is more demanding &mdash; but because the field cannot be controlled, only participated in. The practitioner who understands this has abandoned the fundamental fantasy of management for something both more modest and more real: the capacity to participate, fully and attentively, in the living present of what is actually occurring.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">There is a moment, difficult to locate precisely, when something long present begins to stand out. Nothing new has been added. The conversations, the rooms, the patterns of interaction continue as before. Yet something shifts. What once sat quietly in the background begins to gather form. What had been taken as incidental starts to appear as shaping. What seemed diffuse reveals a coherence that was always there, waiting to be noticed. This is not the discovery of an object. It is a change in what can be perceived.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Final Coda, 2026</p>
-  </div>
-
-  <p class="body-text">A change in what can be perceived. Something shifts not in the world but in the practitioner&rsquo;s perceptual capacity &mdash; and in shifting their perception, they gain access to a dimension of the world that was always present but unavailable. The atmosphere has always been there. The practitioner now sees it.</p>
-
-  <p class="body-text">Reich called this the restoration of natural perception &mdash; the recovery of the organism&rsquo;s innate sensitivity to its energetic environment that the armour had suppressed. Davies calls it a change in what can be perceived. Both are pointing at the same irreversible expansion of the practitioner&rsquo;s perceptual range: once you have noticed the atmosphere, you cannot un-notice it. The field that was background becomes ground. And from ground, the practice of genuine organisational work can truly begin.</p>
-
-  <hr class="divider">
-
-  <div class="quote-block">
-    <p class="quote-text">Atmosphere has been approached here as constitutive of the social itself. From this point, different kinds of work become possible. Some may wish to develop this more formally. Some may connect it to existing traditions of thought. Some may explore how it can be worked with in practice. Others may simply continue to notice how situations feel, and how those feelings shape what unfolds. Nothing further is required. Only attention. The atmosphere has always been there. What changes is the capacity to perceive it. Once it is seen in this way, it becomes difficult to ignore. Situations that once appeared straightforward begin to show depth. Interactions that once seemed simple begin to reveal their texture. And it begins, as it always has, in the living present of interaction.</p>
-    <p class="attribution">&mdash; Donald Innes Davies, <em>The Atmosphere of Human Systems</em>, Final Coda, 2026</p>
-  </div>
-
-  <p class="body-text">And it begins, as it always has, in the living present of interaction. Davies ends where the Hertfordshire tradition always places us: in the living present, in the midst of what is actually happening, in the encounter that is constituting itself even as we attend to it. The atmospheric account does not give us a method to apply before the encounter begins. It gives us a quality of attention to bring to the encounter as it unfolds &mdash; and, in bringing it, to contribute to the very field we are reading.</p>
-
-  <p class="body-text">This is the paradox and the gift of atmospheric work: the more precisely you attend to the field, the more the field is shaped by your attention. You cannot be a neutral reader of the atmosphere. But you can be an attentive one. And in being attentive &mdash; fully, patiently, with the further sense cultivated and the armour progressively dissolved &mdash; you participate in the kind of organisational life that Davies has spent this book helping us to perceive: living, relational, continuously forming, and inexhaustibly available to the practitioner whose attention is adequate to its complexity.</p>
-</div>
-
-<!-- ═══ CLOSING ═════════════════════════════════════════════════════ -->
-<div class="closing">
-  <span class="ornament" style="margin:0 0 24px;">&#10103;</span>
-  <p class="epigraph-line">The atmosphere has always been there.</p>
-  <p class="epigraph-line">What changes is the capacity to perceive it.</p>
-</div>
-
-<button id="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">&#8679;</button>
+</div><!-- /wrap -->
 
 <script>
-  // Reading progress bar
-  window.addEventListener('scroll', () => {
-    const el = document.documentElement;
-    const pct = (el.scrollTop / (el.scrollHeight - el.clientHeight)) * 100;
-    document.getElementById('progress').style.width = pct + '%';
-    const btn = document.getElementById('back-top');
-    if (el.scrollTop > 600) btn.classList.add('visible');
-    else btn.classList.remove('visible');
-  });
-</script>
+// Cosmos: stars & embers
+(function() {
+  const cosmos = document.getElementById('cosmos');
 
+  // Stars
+  for (let i = 0; i < 200; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = Math.random() * 2.2 + 0.3;
+    s.style.cssText = `
+      width: ${sz}px; height: ${sz}px;
+      left: ${Math.random() * 100}%;
+      top:  ${Math.random() * 100}%;
+      --d:     ${2.5 + Math.random() * 9}s;
+      --delay: ${Math.random() * 9}s;
+      --lo:    ${0.03 + Math.random() * 0.12};
+      --hi:    ${0.18 + Math.random() * 0.7};
+    `;
+    cosmos.appendChild(s);
+  }
+
+  // Embers
+  for (let i = 0; i < 30; i++) {
+    const e = document.createElement('div');
+    e.className = 'ember';
+    const ang = (Math.random() - 0.5) * 80;
+    e.style.cssText = `
+      left:     ${3 + Math.random() * 94}%;
+      top:      ${10 + Math.random() * 82}%;
+      --fd:     ${8 + Math.random() * 22}s;
+      --fdelay: ${Math.random() * 18}s;
+      --fx:     ${ang}px;
+      --fy:     ${-(140 + Math.random() * 560)}px;
+    `;
+    cosmos.appendChild(e);
+  }
+
+  // Smoke rings
+  for (let i = 0; i < 8; i++) {
+    const sm = document.createElement('div');
+    sm.className = 'smoke';
+    const sz = 60 + Math.random() * 100;
+    sm.style.cssText = `
+      width: ${sz}px; height: ${sz}px;
+      left:  ${10 + Math.random() * 80}%;
+      top:   ${20 + Math.random() * 70}%;
+      transform: translate(-50%, -50%);
+      --sd:     ${22 + Math.random() * 28}s;
+      --sdelay: ${Math.random() * 14}s;
+    `;
+    cosmos.appendChild(sm);
+  }
+})();
+
+// Reading progress bar
+(function() {
+  const bar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = pct + '%';
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
